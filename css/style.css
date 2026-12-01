@@ -1,0 +1,206 @@
+/* Maqueta · CSS moderno paso a paso
+   Un solo archivo: variables, @layer, nesting, light-dark() y propiedades lógicas. */
+
+@layer reset, tokens, base, layout, components;
+
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  img, svg, iframe { display: block; margin: auto; max-inline-size: 100%; }
+  button, textarea { font: inherit; }
+}
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    --fondo: light-dark(#fbf7f8, #0d1117);
+    --superficie: light-dark(#ffffff, #151b23);
+    --texto: light-dark(#2a1f25, #f3e9ed);
+    --texto-suave: light-dark(#6b5a62, #b3bbc4);
+    --borde: light-dark(#e6d9de, #3d444d);
+    --headfooter: light-dark(#eee, #010409);
+
+    --rosa: lightseagreen;
+    --rosa-sombra: teal;
+    --sobre-rosa: #ffffff;
+
+    --fuente-texto: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --fuente-titulo: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans", Arial, sans-serif;
+    --fuente-codigo: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+
+    --paso--1: clamp(0.875rem, 0.85rem + 0.1vw, 0.95rem);
+    --paso-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+    --paso-2: clamp(1.4rem, 1.2rem + 0.9vw, 1.9rem);
+    --paso-4: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
+
+    --espacio: clamp(1rem, 0.8rem + 1vw, 1.75rem);
+    --ancho-pagina: min(100% - 2 * var(--espacio), 62rem);
+    --ancho-lectura: min(100% - 2 * var(--espacio), 44rem);
+  }
+}
+
+@layer base {
+  html { scroll-padding-block-start: 2rem; }
+
+  body {
+    min-block-size: 100dvh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    background: var(--fondo);
+    color: var(--texto);
+    font: var(--paso-0) / 1.65 var(--fuente-texto);
+  }
+
+  h1, h2, h3 { font-family: var(--fuente-titulo); line-height: 1.2; text-wrap: balance; }
+  h1 { font-size: var(--paso-4); }
+  h2 { font-size: var(--paso-2); }
+  p { text-wrap: pretty; }
+
+  a { color: var(--rosa); text-underline-offset: 0.2em; }
+  a:hover { color: var(--rosa-sombra); }
+
+  :focus-visible { outline: 3px solid var(--rosa); outline-offset: 3px; border-radius: 2px; }
+
+  code {
+    font-family: var(--fuente-codigo);
+    font-size: 0.9em;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 0.25rem;
+    padding: 0.1em 0.35em;
+  }
+}
+
+@layer layout {
+  .pagina { inline-size: var(--ancho-pagina); margin-inline: auto; }
+  .lectura { inline-size: var(--ancho-lectura); margin-inline: auto; }
+  .pila { display: grid; gap: var(--espacio); align-content: start; }
+
+  .cabecera {
+    background-color: var(--headfooter);
+    padding-block: 1rem;
+    border-block-end: 1px solid var(--borde);
+
+    & .pagina { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  }
+
+  .marca {
+    font-family: var(--fuente-titulo);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--texto);
+    text-decoration: none;
+  }
+
+  .principal { padding-block: calc(var(--espacio) * 2); }
+
+  .pie {
+    background-color: var(--headfooter);
+    text-align: center;
+    padding-block: var(--espacio);
+    border-block-start: 1px solid var(--borde);
+    color: var(--texto-suave);
+    font-size: var(--paso--1);
+  }
+
+  /* Tabla de contenido: columnas que se ajustan solas, sin media queries */
+  .toc {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 0.6rem 1.25rem;
+    list-style: none;
+    padding: 0;
+  }
+}
+
+@layer components {
+  /* El botón rosado de la referencia: color plano + "borde" inferior más oscuro */
+  .boton {
+    display: block;
+    padding: 0.55rem 1rem;
+    background: var(--rosa);
+    color: var(--sobre-rosa);
+    text-align: center;
+    text-decoration: none;
+    border-radius: 0.25rem;
+    box-shadow: 0 3px 0 var(--rosa-sombra);
+    transition: translate 0.1s, box-shadow 0.1s;
+
+    &:hover { color: var(--sobre-rosa); filter: brightness(1.08); }
+    &:active { translate: 0 2px; box-shadow: 0 1px 0 var(--rosa-sombra); }
+  }
+
+  .boton--ancho { display: inline-block; padding-inline: 2rem; }
+
+  .bloque {
+    display: grid;
+    gap: 0.9rem;
+
+    & h2 { font-size: var(--paso-2); padding-block-end: 0.3rem; border-block-end: 2px solid var(--rosa); }
+  }
+
+  .insignia {
+    display: inline-block;
+    font-size: var(--paso--1);
+    padding: 0.1rem 0.6rem;
+    border: 1px solid var(--borde);
+    border-radius: 99rem;
+    background: var(--superficie);
+    color: var(--texto-suave);
+  }
+
+  .migas {
+    font-size: var(--paso--1);
+    color: var(--texto-suave);
+
+    & a { color: inherit; }
+  }
+
+  .resumen { font-size: 1.2em; color: var(--texto-suave); }
+
+  .demo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    container-type: inline-size;
+
+    & textarea {
+      min-block-size: 14rem;
+      padding: 0.75rem;
+      background: var(--superficie);
+      color: var(--texto);
+      border: 1px solid var(--borde);
+      border-radius: 0.25rem;
+      font: var(--paso--1) / 1.5 var(--fuente-codigo);
+      resize: vertical;
+    }
+
+    & iframe {
+      inline-size: 100%;
+      block-size: 100%;
+      min-block-size: 14rem;
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 0.25rem;
+    }
+  }
+
+  .aviso {
+    padding: 0.9rem 1.1rem;
+    background: var(--superficie);
+    border-inline-start: 4px solid var(--rosa);
+    border-radius: 0.25rem;
+  }
+
+  .navegacion {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .boton { transition: none; }
+  }
+}

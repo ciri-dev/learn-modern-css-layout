@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flexbox · Maqueta</title>
+  <meta name="description" content="Flexbox en CSS: alinea y distribuye elementos en una sola dimensión con display: flex, gap, justify-content y align-items.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Maqueta</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Layout</a> › Flexbox
+      </nav>
+
+      <p><span class="insignia">Baseline: ampliamente disponible</span></p>
+
+      <h1>Flexbox</h1>
+      <p class="resumen">Alinea y distribuye elementos en una sola dirección: una fila o una columna.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>Edita el CSS de la izquierda y mira el resultado. Cambia <code>justify-content</code> a <code>space-between</code> o <code>flex-direction</code> a <code>column</code>.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">.contenedor {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+  block-size: 8rem;
+  border: 2px dashed teal;
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cómo funciona</h2>
+        <p>Al poner <code>display: flex</code> en un contenedor, sus hijos directos pasan a ser <em>flex items</em> y se colocan en una fila.</p>
+        <p><code>justify-content</code> reparte los elementos a lo largo del <strong>eje principal</strong> (la fila). <code>align-items</code> los alinea en el <strong>eje transversal</strong>. <code>gap</code> añade el espacio entre ellos sin márgenes.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>Flexbox solo afecta a los hijos directos del contenedor. Si el elemento que quieres alinear está dentro de otro, el <code>display: flex</code> debe ir en su padre.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usarlo</h2>
+        <p>Úsalo para barras de navegación, filas de botones y tarjetas alineadas. Si necesitas controlar filas y columnas a la vez, mira CSS Grid.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="position.html">← position</a>
+        <a class="boton" href="flexbox-patrones.html">Flexbox: patrones y gap →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Learn_web_development/Core/CSS_layout/Flexbox">Para profundizar: Flexbox en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Maqueta · <a href="../index.html">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font-family:system-ui}.contenedor>*{background:#c93565;color:#fff;padding:1rem;border-radius:.25rem}';
+    const pintar = () => {
+      marco.srcdoc = `<style>${base}${css.value}</style><div class="contenedor"><div>1</div><div>2</div><div>3</div></div>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>

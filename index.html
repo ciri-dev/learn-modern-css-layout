@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maqueta · CSS moderno paso a paso</title>
+  <meta name="description" content="Aprende CSS moderno, una idea por página: box model, flexbox, grid, container queries, variables, nesting y más.">
+  <link rel="icon" type="image/x-icon" href="./assets/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="index.html">Learn Modern CSS Layout</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <div class="pagina pila" style="gap: calc(var(--espacio) * 2)">
+
+      <section class="lectura pila" style="text-align: center">
+        <img src="./assets/logo.png" alt="Logo de un lapiz" height="250">
+        <h1>Aprende CSS moderno, una idea por página</h1>
+        <p class="resumen">Cada tema es corto, tiene una demo que puedes editar y te dice qué navegadores lo soportan.</p>
+        <p><a class="boton boton--ancho" href="temas/cascada.html">Empezar con los Fundamentos</a></p>
+      </section>
+
+      <section class="pila" aria-labelledby="toc">
+        <h2 id="toc" style="text-align: center">Tabla de contenido</h2>
+
+        <div class="bloque">
+          <h2>Fundamentos</h2>
+          <ul class="toc">
+            <li><a class="boton" href="temas/cascada.html">Como funciona el CSS: cascada, especificidad y herencia</a></li>
+            <li><a class="boton" href="temas/selectores-modernos.html">Selectores modernos <br>:is(), :where(), :has(), :not()</a></li>
+            <li><a class="boton" href="temas/unidades-modernas.html">Unidades modernas <br>rem, ch, dvh, svh, lvh, cqi</a></li>
+            <li><a class="boton" href="temas/box-model.html">Box model y box-sizing</a></li>
+            <li><a class="boton" href="temas/flujo-normal.html">Flujo normal y display</a></li>
+            <li><a class="boton" href="temas/propiedades-logicas.html">Propiedades lógicas</a></li>
+          </ul>
+        </div>
+
+        <div class="bloque">
+          <h2>Layout</h2>
+          <ul class="toc">
+            <li><a class="boton" href="temas/centrar-elementos.html">Centrar elementos</a></li>
+            <li><a class="boton" href="temas/position.html">position</a></li>
+            <li><a class="boton" href="temas/flexbox.html">Flexbox</a></li>
+            <li><a class="boton" href="temas/flexbox-patrones.html">Flexbox: patrones y gap</a></li>
+            <li><a class="boton" href="temas/grid.html">CSS Grid</a></li>
+            <li><a class="boton" href="temas/grid-avanzado.html">Grid avanzado</a></li>
+            <li><a class="boton" href="temas/flexbox-vs-grid.html">Flexbox o Grid</a></li>
+            <li><a class="boton" href="temas/aspect-ratio.html">aspect-ratio y object-fit</a></li>
+          </ul>
+        </div>
+
+        <div class="bloque">
+          <h2>Responsive</h2>
+          <ul class="toc">
+            <li><a class="boton" href="temas/mobile-first.html">Mobile first y viewport</a></li>
+            <li><a class="boton" href="temas/media-queries.html">Media queries</a></li>
+            <li><a class="boton" href="temas/tipografia-fluida.html">Tipografía fluida con clamp()</a></li>
+            <li><a class="boton" href="temas/container-queries.html">Container queries</a></li>
+            <li><a class="boton" href="temas/preferencias-del-usuario.html">Preferencias del usuario</a></li>
+          </ul>
+        </div>
+
+        <div class="bloque">
+          <h2>Organización</h2>
+          <ul class="toc">
+            <li><a class="boton" href="temas/variables-css.html">Variables CSS y theming</a></li>
+            <li><a class="boton" href="temas/nesting.html">Nesting nativo</a></li>
+            <li><a class="boton" href="temas/cascade-layers.html">Cascade layers</a></li>
+            <li><a class="boton" href="temas/metodologias.html">BEM, utilidades y módulos</a></li>
+          </ul>
+        </div>
+
+        <div class="bloque">
+          <h2>Extras</h2>
+          <ul class="toc">
+            <li><a class="boton" href="temas/transiciones-animaciones.html">Transiciones y animaciones</a></li>
+            <li><a class="boton" href="temas/view-transitions.html">View transitions y scroll</a></li>
+            <li><a class="boton" href="temas/accesibilidad-css.html">Accesibilidad en CSS</a></li>
+            <li><a class="boton" href="temas/donde-ir-despues.html">Dónde ir después</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="lectura aviso">
+        <p><strong>Antes de empezar:</strong> necesitas saber HTML básico. Todo el sitio está hecho con HTML y CSS puro, así que puedes ver el código fuente de cualquier página para aprender de él.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina">
+      <p>Inspirado en <a href="https://learnlayout.com/" target="_blank" rel="noreferrer noopener">Learn Layout</a>, actualizado para el CSS moderno.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
