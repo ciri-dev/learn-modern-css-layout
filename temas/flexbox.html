@@ -11,7 +11,7 @@
 
   <header class="cabecera">
     <div class="pagina">
-      <a class="marca" href="../index.html">Maqueta</a>
+      <a class="marca" href="../index.html">Learn Modern CSS Layout</a>
       <span class="insignia">CSS moderno paso a paso</span>
     </div>
   </header>
@@ -23,7 +23,7 @@
         <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Layout</a> › Flexbox
       </nav>
 
-      <p><span class="insignia">Baseline: ampliamente disponible</span></p>
+      <p><span class="insignia"><img src="../assets/baseline.svg" alt="Baseline" style="vertical-align: middle;"> Baseline: ampliamente disponible</span></p>
 
       <h1>Flexbox</h1>
       <p class="resumen">Alinea y distribuye elementos en una sola dirección: una fila o una columna.</p>
@@ -68,7 +68,7 @@
         <a class="boton" href="flexbox-patrones.html">Flexbox: patrones y gap →</a>
       </nav>
 
-      <p><a href="https://developer.mozilla.org/es/docs/Learn_web_development/Core/CSS_layout/Flexbox">Para profundizar: Flexbox en MDN</a></p>
+      <p><a href="https://developer.mozilla.org/es/docs/Learn_web_development/Core/CSS_layout/Flexbox" target="_blank" rel="noreferrer noopener">Para profundizar: Flexbox en MDN</a></p>
     </article>
   </main>
 
@@ -79,7 +79,7 @@
   <script>
     const css = document.getElementById('css');
     const marco = document.getElementById('resultado');
-    const base = 'body{margin:1rem;font-family:system-ui}.contenedor>*{background:#c93565;color:#fff;padding:1rem;border-radius:.25rem}';
+    const base = 'body{margin:1rem;font-family:system-ui}.contenedor>*{background:lightseagreen;color:#fff;padding:1rem;border-radius:.25rem}';
     const pintar = () => {
       marco.srcdoc = `<style>${base}${css.value}</style><div class="contenedor"><div>1</div><div>2</div><div>3</div></div>`;
     };

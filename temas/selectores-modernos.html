@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selectores modernos · Maqueta</title>
+  <meta name="description" content="Selectores CSS modernos: :is(), :where(), :not() y :has() para escribir menos código y dar estilo según el contenido de un elemento.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Maqueta</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Fundamentos</a> › Selectores modernos
+      </nav>
+
+      <p><span class="insignia"><img src="../assets/baseline.svg" alt="Baseline" style="vertical-align: middle;"> Baseline: :has() desde 2023</span></p>
+
+      <h1>Selectores modernos</h1>
+      <p class="resumen">Cuatro pseudoclases que te dejan agrupar, excluir y, por fin, seleccionar un elemento según lo que contiene.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>Marca y desmarca las opciones del resultado. El borde cambia gracias a <code>:has()</code>, sin una línea de JavaScript. Prueba a cambiar el color o a quitar la regla de <code>:not()</code>.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">/* :has() — estilo según los hijos */
+.opcion:has(input:checked) {
+  border-color: lightseagreen;
+  background: #e0f5f3;
+}
+
+/* :not() — excluye casos */
+.opcion:not(:has(input:checked)) {
+  opacity: 0.65;
+}
+
+/* :is() — agrupa selectores */
+:is(.opcion, .nota) {
+  padding: 0.6rem;
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2><code>:is()</code> y <code>:where()</code></h2>
+        <p>Agrupan varios selectores en uno. En lugar de repetir <code>header a, nav a, footer a</code>, escribes <code>:is(header, nav, footer) a</code>.</p>
+        <p>La diferencia está en la <a href="cascada.html">especificidad</a>: <code>:is()</code> toma la del argumento más específico, mientras que <code>:where()</code> siempre vale cero. Por eso <code>:where()</code> es ideal para estilos base que quieres que sean fáciles de sobrescribir.</p>
+      </section>
+
+      <section class="pila">
+        <h2><code>:not()</code></h2>
+        <p>Excluye elementos. <code>button:not(.primario)</code> selecciona todos los botones menos los primarios. Acepta una lista: <code>a:not(.boton, .marca)</code>.</p>
+      </section>
+
+      <section class="pila">
+        <h2><code>:has()</code></h2>
+        <p>Es el "selector padre" que CSS no tenía. Selecciona un elemento si contiene, o si va seguido de, algo que coincida con el selector de su interior. Algunos usos comunes:</p>
+        <ul>
+          <li><code>figure:has(figcaption)</code>: figuras que tienen pie de foto.</li>
+          <li><code>label:has(input:invalid)</code>: etiquetas cuyo campo tiene un error.</li>
+          <li><code>.tarjeta:has(img)</code>: tarjetas con imagen, para darles otro diseño.</li>
+          <li><code>body:has(dialog[open])</code>: bloquear el scroll cuando hay un diálogo abierto.</li>
+        </ul>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p><code>:has()</code> es potente pero no lo uses con selectores muy generales como <code>body:has(...)</code> para todo: cada cambio en la página obliga al navegador a revisar la condición. Úsalo donde aporte, no como reemplazo por defecto de las clases.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usarlos</h2>
+        <p>Usa <code>:is()</code> para evitar repetición, <code>:where()</code> para estilos base de baja prioridad, <code>:not()</code> para excepciones puntuales y <code>:has()</code> cuando el estilo depende del contenido o del estado de un hijo.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="cascada.html">← Cascada</a>
+        <a class="boton" href="unidades-modernas.html">Unidades modernas →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Web/CSS/:has">Para profundizar: :has() en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Maqueta · <a href="../index.html">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font:1.1rem system-ui}.opcion{display:block;border:2px solid #bbb;border-radius:.25rem;margin-bottom:.5rem;cursor:pointer}';
+    const pintar = () => {
+      marco.srcdoc = `<style>${base}${css.value}</style>
+        <label class="opcion"><input type="checkbox"> Opción A</label>
+        <label class="opcion"><input type="checkbox" checked> Opción B</label>
+        <label class="opcion"><input type="checkbox"> Opción C</label>
+        <p class="nota">Marca alguna opción.</p>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>

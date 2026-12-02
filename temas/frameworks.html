@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frameworks de CSS · Maqueta</title>
+  <meta name="description" content="Qué son los frameworks de CSS como Tailwind y Bootstrap, cuándo conviene usarlos y qué herramientas aprender después de dominar los fundamentos.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Maqueta</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Extras</a> › Frameworks CSS
+      </nav>
+
+      <h1>Frameworks de CSS y dónde ir después</h1>
+      <p class="resumen">Con los fundamentos ya puedes escribir CSS por tu cuenta. Los frameworks y las herramientas te ahorran trabajo repetitivo, pero funcionan mejor cuando entiendes lo que hay debajo.</p>
+
+      <section class="pila" aria-labelledby="explorar">
+        <h2 id="explorar">Para explorar</h2>
+        <p>Usar un framework solo es buena idea si hace lo que tu sitio necesita, y ninguno reemplaza saber cómo funciona CSS. Aquí tienes algunos para echarles un vistazo; cada ficha lleva al sitio oficial.</p>
+
+        <h3>Frameworks</h3>
+        <ul class="catalogo">
+          <li><a class="ficha" href="https://tailwindcss.com"><img src="https://cdn.simpleicons.org/tailwindcss/06B6D4" alt="" style="vertical-align: middle;"><strong>Tailwind CSS</strong><span>Clases de utilidad</span></a></li>
+          <li><a class="ficha" href="https://getbootstrap.com"><img src="https://cdn.simpleicons.org/bootstrap/7952B3" alt="" style="vertical-align: middle;"><strong>Bootstrap</strong><span>Componentes listos</span></a></li>
+          <li><a class="ficha" href="https://bulma.io"><img src="https://cdn.simpleicons.org/bulma/4B748D" alt="" style="vertical-align: middle;"><strong>Bulma</strong><span>Componentes, solo CSS</span></a></li>
+        </ul>
+
+        <h3>Herramientas</h3>
+        <ul class="catalogo">
+          <li><a class="ficha" href="https://sass-lang.com"><img src="https://cdn.simpleicons.org/sass/CC6699" alt="" style="vertical-align: middle;"><strong>Sass</strong><span>Preprocesador de CSS</span></a></li>
+          <li><a class="ficha" href="https://postcss.org"><img src="https://cdn.simpleicons.org/postcss/D40000" alt="" style="vertical-align: middle;"><strong>PostCSS</strong><span>Transformaciones con plugins</span></a></li>
+          <li><a class="ficha" href="https://github.com/css-modules/css-modules"><img src="https://cdn.simpleicons.org/cssmodules/333333" alt="" style="vertical-align: middle;"><strong>CSS Modules</strong><span>Clases locales por componente</span></a></li>
+        </ul>
+      </section>
+
+      <section class="pila">
+        <h2>Dos familias de frameworks</h2>
+        <ul>
+          <li><strong>De utilidades</strong>, como Tailwind CSS: te dan clases pequeñas que hacen una sola cosa (<code>flex</code>, <code>p-4</code>, <code>text-center</code>) y las combinas en el HTML.</li>
+          <li><strong>De componentes</strong>, como Bootstrap: te dan piezas ya diseñadas (botones, tarjetas, barras de navegación) que usas con unas pocas clases.</li>
+        </ul>
+        <p>Ambos resuelven el mismo problema: no empezar de cero y mantener un aspecto consistente entre varias personas.</p>
+      </section>
+
+      <section class="pila">
+        <h2>El mismo botón, de dos formas</h2>
+        <p>CSS escrito a mano:</p>
+        <pre style="overflow-x: auto"><code>.boton {
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  background: lightseagreen;
+  color: white;
+}</code></pre>
+        <p>Con clases de utilidad, en el HTML:</p>
+        <pre style="overflow-x: auto"><code>&lt;a class="px-4 py-2 rounded bg-teal-500 text-white"&gt;Enviar&lt;/a&gt;</code></pre>
+        <p>Cada clase de utilidad es una propiedad CSS con un nombre corto. Si entiendes <a href="box-model.html">el box model</a> y <a href="unidades-modernas.html">las unidades</a>, ya sabes qué hacen.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Qué te aportan</h2>
+        <ul>
+          <li>Velocidad al prototipar y menos nombres de clases que inventar.</li>
+          <li>Un sistema de diseño compartido: colores, espaciados y tamaños consistentes.</li>
+          <li>Documentación y comunidad grandes, lo que ayuda al trabajar en equipo.</li>
+        </ul>
+      </section>
+
+      <section class="pila">
+        <h2>Qué te cuestan</h2>
+        <ul>
+          <li>Una dependencia externa, y en el caso de Tailwind un paso de compilación.</li>
+          <li>HTML más cargado de clases, o interfaces que se parecen a todas las demás si no personalizas.</li>
+          <li>Cuando necesitas algo que el framework no cubre, vuelves a escribir CSS real.</li>
+        </ul>
+      </section>
+
+      <section class="pila">
+        <h2>Herramientas que conviene conocer</h2>
+        <ul>
+          <li><strong>Sass:</strong> un preprocesador. Hoy variables y <a href="nesting.html">nesting</a> existen en CSS nativo, así que lo necesitas menos que antes.</li>
+          <li><strong>PostCSS y Lightning CSS:</strong> transforman y minimizan tu CSS al construir el proyecto.</li>
+          <li><strong>CSS Modules:</strong> aíslan los nombres de clase por componente en proyectos con React, Vue y similares.</li>
+          <li><strong>Herramientas de desarrollo del navegador:</strong> el mejor recurso para depurar. Dominarlas vale más que cualquier librería.</li>
+        </ul>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>Un framework no reemplaza entender la <a href="cascada.html">cascada</a>, flexbox o grid. Si empiezas por el framework, es fácil quedarte sin saber por qué algo funciona y sin poder arreglarlo cuando falla.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo conviene usar uno</h2>
+        <p>Considéralo para prototipos rápidos, equipos que necesitan un sistema común o proyectos que ya lo usan. Para sitios pequeños, páginas de contenido o proyectos de aprendizaje, el CSS nativo moderno suele bastar y te deja el código más simple.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Qué sigue</h2>
+        <p>Practica construyendo un sitio real con lo que viste aquí, y prueba un framework en un segundo proyecto para comparar. Lo que aprendiste en estos temas te servirá en cualquiera de ellos.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="accesibilidad-css.html">← Accesibilidad en CSS</a>
+        <a class="boton" href="../index.html#toc">Tabla de contenido</a>
+      </nav>
+
+      <p><a href="https://tailwindcss.com/docs">Para profundizar: documentación de Tailwind CSS</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Maqueta · <a href="../index.html">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+</body>
+</html>

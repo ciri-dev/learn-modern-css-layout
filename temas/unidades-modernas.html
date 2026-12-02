@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unidades modernas · Maqueta</title>
+  <meta name="description" content="Unidades CSS modernas: rem, em, ch, dvh, svh, lvh y cqi. Cuándo usar cada una y qué problema resuelve.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Maqueta</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Fundamentos</a> › Unidades modernas
+      </nav>
+
+      <p><span class="insignia"><img src="../assets/baseline.svg" alt="Baseline" style="vertical-align: middle;"> Baseline: dvh 2022, cqi 2023</span></p>
+
+      <h1>Unidades modernas</h1>
+      <p class="resumen">Elegir la unidad correcta hace que tu diseño respete las preferencias del usuario y se adapte a pantallas, móviles y contenedores.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>La caja mide <code>30ch</code> de ancho y la barra <code>50vw</code>. Dentro de la demo, <code>vw</code> se mide contra el ancho del resultado, no de tu pantalla. Cambia los valores y las unidades.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">.caja {
+  inline-size: 30ch;
+  padding: 1rem;
+  border: 2px dashed lightseagreen;
+}
+
+.barra {
+  block-size: 1rem;
+  inline-size: 50vw;
+  background: lightseagreen;
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2><code>rem</code> y <code>em</code></h2>
+        <p><code>rem</code> es relativo al tamaño de fuente del elemento raíz (<code>html</code>), que por defecto es 16px pero el usuario puede cambiarlo. <code>em</code> es relativo al tamaño de fuente del propio elemento, así que se acumula al anidarse.</p>
+        <p>Usa <code>rem</code> para tipografía y espaciados generales, y <code>em</code> para cosas que deben escalar con su propio texto, como el padding de un botón.</p>
+      </section>
+
+      <section class="pila">
+        <h2><code>ch</code></h2>
+        <p>Equivale al ancho del carácter "0" de la fuente actual. Es perfecta para limitar el ancho de lectura: <code>max-inline-size: 65ch</code> mantiene líneas de longitud cómoda sea cual sea el tamaño del texto.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Unidades de viewport: <code>dvh</code>, <code>svh</code> y <code>lvh</code></h2>
+        <p><code>vw</code> y <code>vh</code> son el 1% del ancho y del alto de la ventana. El problema aparece en móviles: la barra del navegador se muestra y se oculta, y <code>100vh</code> puede quedar más alto que el área visible.</p>
+        <ul>
+          <li><code>svh</code>: viewport pequeño, con las barras del navegador visibles.</li>
+          <li><code>lvh</code>: viewport grande, con las barras ocultas.</li>
+          <li><code>dvh</code>: dinámico, se ajusta mientras las barras aparecen y desaparecen.</li>
+        </ul>
+        <p>Para una pantalla completa usa <code>min-block-size: 100dvh</code>. Este mismo sitio lo hace en el <code>body</code>.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Unidades de contenedor: <code>cqi</code></h2>
+        <p>Son como las de viewport, pero se miden contra un contenedor. <code>1cqi</code> es el 1% del tamaño en línea (el ancho, en español) del contenedor. Necesitas que un ancestro declare <code>container-type: inline-size</code>. Verás cómo funciona en el tema de <a href="container-queries.html">container queries</a>.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>Evita <code>px</code> en <code>font-size</code>: ignora el tamaño de letra que el usuario configuró en su navegador. Los píxeles sí están bien para bordes finos y sombras.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usar cada una</h2>
+        <ul>
+          <li><code>rem</code>: tipografía y espaciados globales.</li>
+          <li><code>em</code>: medidas que dependen del texto del propio elemento.</li>
+          <li><code>ch</code>: anchos de lectura.</li>
+          <li><code>dvh</code>: alturas de pantalla completa en móviles.</li>
+          <li><code>cqi</code>: componentes que se adaptan a su contenedor.</li>
+          <li><code>px</code>: bordes y detalles que no deben escalar.</li>
+        </ul>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="selectores-modernos.html">← Selectores modernos</a>
+        <a class="boton" href="box-model.html">Box model y box-sizing →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Learn_web_development/Core/Styling_basics/Values_and_units">Para profundizar: Valores y unidades en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Maqueta · <a href="../index.html">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font:1.1rem/1.5 system-ui}p{margin:0 0 1rem}';
+    const pintar = () => {
+      marco.srcdoc = `<style>${base}${css.value}</style>
+        <div class="caja">
+          <p>Este texto vive dentro de una caja de ancho medido en caracteres.</p>
+          <div class="barra"></div>
+        </div>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>

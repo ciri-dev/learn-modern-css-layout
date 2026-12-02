@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flujo normal y display · Maqueta</title>
+  <meta name="description" content="El flujo normal de CSS y la propiedad display: diferencias entre block, inline, inline-block y none, y por qué es la base de todo layout.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Maqueta</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Fundamentos</a> › Flujo normal
+      </nav>
+
+      <p><span class="insignia">Baseline: ampliamente disponible</span></p>
+
+      <h1>Flujo normal y display</h1>
+      <p class="resumen">Antes de usar flexbox o grid, hay que entender cómo se coloca cada elemento por defecto. La propiedad <code>display</code> decide esa conducta.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>Los tres elementos tienen ancho y padding. Con <code>inline</code> el ancho se ignora y se pegan en una línea. Prueba <code>inline-block</code> y luego <code>block</code>.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">.item {
+  display: inline;
+  inline-size: 6rem;
+  padding: 1rem;
+  background: lightseagreen;
+  color: white;
+  border: 2px solid teal;
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Qué es el flujo normal</h2>
+        <p>Es la forma en que el navegador coloca los elementos si no le dices nada. Los elementos de bloque (<code>div</code>, <code>p</code>, <code>h1</code>) se apilan de arriba hacia abajo. Los elementos en línea (<code>span</code>, <code>a</code>, <code>strong</code>) corren uno tras otro como palabras en un texto y saltan de línea cuando falta espacio.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Los valores básicos de <code>display</code></h2>
+        <ul>
+          <li><code>block</code>: ocupa todo el ancho disponible y empieza en una línea nueva. Acepta ancho, alto, padding y márgenes.</li>
+          <li><code>inline</code>: fluye dentro del texto. Ignora <code>inline-size</code> y <code>block-size</code>, y sus márgenes verticales no empujan a nadie.</li>
+          <li><code>inline-block</code>: fluye en línea como <code>inline</code>, pero acepta ancho y alto como <code>block</code>.</li>
+          <li><code>none</code>: quita el elemento de la página, sin ocupar espacio.</li>
+        </ul>
+      </section>
+
+      <section class="pila">
+        <h2>Ocultar elementos</h2>
+        <p><code>display: none</code> elimina el elemento del layout y también de los lectores de pantalla. <code>visibility: hidden</code> lo hace invisible pero conserva su espacio. Para ocultar algo solo visualmente y mantenerlo accesible se usa una clase "solo lectores de pantalla", que verás en el tema de accesibilidad.</p>
+      </section>
+
+      <section class="pila">
+        <h2><code>display</code> también define el layout</h2>
+        <p>Valores como <code>flex</code> y <code>grid</code> convierten un elemento en un contenedor con su propio sistema de colocación para sus hijos. Los verás en <a href="flexbox.html">Flexbox</a> y <a href="grid.html">CSS Grid</a>.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>Entre elementos <code>inline-block</code> aparecen huecos pequeños: son los espacios y saltos de línea de tu HTML. Para filas de elementos con separación controlada, usa flexbox con <code>gap</code> en lugar de <code>inline-block</code>.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usarlo</h2>
+        <p>Deja que el flujo normal haga su trabajo siempre que puedas: es la base más sencilla y accesible. Cambia <code>display</code> cuando necesites otro comportamiento, y ten cuidado con redefinir elementos semánticos como <code>ul</code> o <code>table</code>, porque algunos navegadores pueden dejar de anunciarlos correctamente a las tecnologías de apoyo.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="box-model.html">← Box model</a>
+        <a class="boton" href="propiedades-logicas.html">Propiedades lógicas →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Web/CSS/display">Para profundizar: display en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Maqueta · <a href="../index.html">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font:1.1rem/1.5 system-ui}';
+    const pintar = () => {
+      marco.srcdoc = `<style>${base}${css.value}</style>
+        <span class="item">Uno</span>
+        <span class="item">Dos</span>
+        <span class="item">Tres</span>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Centrar elementos · Maqueta</title>
+  <meta name="description" content="Cómo centrar elementos en CSS: text-align, margin auto, flexbox, grid con place-items y posicionamiento absoluto. Cuál usar en cada caso.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Maqueta</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Layout</a> › Centrar elementos
+      </nav>
+
+      <p><span class="insignia">Baseline: ampliamente disponible</span></p>
+
+      <h1>Centrar elementos</h1>
+      <p class="resumen">Centrar es la pregunta más famosa de CSS. Hoy tiene respuestas cortas, y cuál usar depende de qué quieres centrar.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>Esta es la forma más corta de centrar en los dos ejes. Cambia <code>center</code> a <code>start</code> o <code>end</code>, o prueba <code>place-items: center start</code>.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">.contenedor {
+  display: grid;
+  place-items: center;
+  block-size: 12rem;
+  border: 2px dashed lightseagreen;
+}
+
+.caja {
+  padding: 1rem;
+  background: lightseagreen;
+  color: white;
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Texto: <code>text-align</code></h2>
+        <p>Para centrar texto o elementos en línea (<code>span</code>, <code>a</code>, imágenes en línea) dentro de su contenedor, aplica <code>text-align: center</code> al contenedor.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Un bloque, horizontalmente: <code>margin-inline: auto</code></h2>
+        <p>Si un elemento de bloque tiene un ancho definido, <code>margin-inline: auto</code> reparte el espacio sobrante a ambos lados. Es lo que hace este sitio con el contenido de cada página:</p>
+        <p><code>.lectura { inline-size: min(100% - 2rem, 44rem); margin-inline: auto; }</code></p>
+        <p>Si no pones un ancho, el bloque ocupa todo el espacio y no hay nada que repartir.</p>
+      </section>
+
+      <section class="pila">
+        <h2>En los dos ejes: grid o flexbox</h2>
+        <p>Con grid basta una línea: <code>display: grid; place-items: center;</code> en el contenedor. Con <a href="flexbox.html">flexbox</a> necesitas dos propiedades:</p>
+        <p><code>display: flex; justify-content: center; align-items: center;</code></p>
+        <p>En ambos casos el contenedor necesita una altura mayor que su contenido, por ejemplo <code>block-size: 12rem</code> o <code>min-block-size: 100dvh</code>, para que haya espacio vertical que repartir.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Con <code>position</code>: <code>inset: 0</code> y <code>margin: auto</code></h2>
+        <p>Para centrar un elemento con <a href="position.html">posición absoluta</a> dentro de un contenedor con <code>position: relative</code>, dale un tamaño y usa:</p>
+        <p><code>position: absolute; inset: 0; margin: auto;</code></p>
+        <p>Es útil para superposiciones y modales, cuando el elemento no debe afectar al resto del flujo.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p><code>margin-block: auto</code> no centra verticalmente un elemento en el flujo normal; solo funciona dentro de un contenedor flex o grid. Si el centrado vertical "no hace nada", casi siempre falta altura en el contenedor.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usar cada una</h2>
+        <ul>
+          <li>Texto o elementos en línea: <code>text-align: center</code>.</li>
+          <li>Un bloque con ancho propio, en horizontal: <code>margin-inline: auto</code>.</li>
+          <li>Centrado total de un elemento: grid con <code>place-items: center</code>.</li>
+          <li>Varios elementos alineados en fila: flexbox.</li>
+          <li>Elementos superpuestos, como modales: <code>position</code> con <code>inset: 0</code> y <code>margin: auto</code>.</li>
+        </ul>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="propiedades-logicas.html">← Propiedades lógicas</a>
+        <a class="boton" href="position.html">position →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Web/CSS/place-items">Para profundizar: place-items en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Maqueta · <a href="../index.html">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font:1.1rem system-ui}';
+    const pintar = () => {
+      marco.srcdoc = `<style>${base}${css.value}</style>
+        <div class="contenedor"><div class="caja">Centrado</div></div>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>

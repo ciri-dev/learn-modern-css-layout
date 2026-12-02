@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Box model y box-sizing · Maqueta</title>
+  <meta name="description" content="El box model de CSS: contenido, padding, borde y margen. Por qué usar box-sizing: border-box y cómo funciona el colapso de márgenes.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Maqueta</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Fundamentos</a> › Box model
+      </nav>
+
+      <p><span class="insignia"><img src="../assets/baseline.svg" alt="Baseline" style="vertical-align: middle;"> Baseline: ampliamente disponible</span></p>
+
+      <h1>Box model y box-sizing</h1>
+      <p class="resumen">Todo elemento en CSS es una caja. Entender sus capas explica por qué un elemento mide más de lo que esperabas.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>La barra gris mide <code>200px</code>. Con <code>content-box</code> la caja se pasa de ese ancho porque el padding y el borde se suman. Cambia el valor a <code>border-box</code> y verás que encajan.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">.caja {
+  box-sizing: content-box;
+  inline-size: 200px;
+  padding: 1rem;
+  border: 8px solid lightseagreen;
+  margin: 1rem;
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Las cuatro capas</h2>
+        <p>De adentro hacia afuera, cada caja tiene:</p>
+        <ul>
+          <li><strong>Contenido (content):</strong> el texto, la imagen o los hijos del elemento.</li>
+          <li><strong>Padding:</strong> espacio entre el contenido y el borde. Muestra el fondo del elemento.</li>
+          <li><strong>Borde:</strong> la línea que rodea al padding.</li>
+          <li><strong>Margen:</strong> espacio transparente fuera del borde que separa la caja de las demás.</li>
+        </ul>
+      </section>
+
+      <section class="pila">
+        <h2><code>content-box</code> y <code>border-box</code></h2>
+        <p>Por defecto (<code>content-box</code>), <code>inline-size</code> y <code>block-size</code> miden solo el contenido. Una caja de <code>200px</code> con <code>1rem</code> de padding y <code>8px</code> de borde ocupa en realidad 248px de ancho, con la raíz en 16px.</p>
+        <p>Con <code>border-box</code>, el tamaño incluye el contenido, el padding y el borde. La caja mide los 200px que pediste, y el contenido se encoge para hacerles lugar. Es mucho más fácil de predecir.</p>
+      </section>
+
+      <section class="pila">
+        <h2>El reset recomendado</h2>
+        <p>Casi todos los proyectos empiezan con esta regla, incluido este sitio:</p>
+        <p><code>*, *::before, *::after { box-sizing: border-box; }</code></p>
+        <p>Así no necesitas acordarte de ponerlo en cada elemento.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Colapso de márgenes</h2>
+        <p>Los márgenes verticales de dos elementos hermanos se funden en uno: si uno tiene <code>margin-bottom: 2rem</code> y el siguiente <code>margin-top: 1rem</code>, la separación es de 2rem, no de 3rem. El padding y el borde nunca colapsan, y los hijos de un contenedor <a href="flexbox.html">flex</a> o <a href="grid.html">grid</a> tampoco.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>Con <code>content-box</code>, un elemento con <code>inline-size: 100%</code> y padding se sale de su contenedor y provoca scroll horizontal. Con <code>border-box</code> el problema desaparece.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usar cada uno</h2>
+        <p>Usa <code>padding</code> para el espacio interior y <code>margin</code> para separar elementos de su entorno. Para separar hermanos dentro de un flex o grid, prefiere <code>gap</code>: es más simple y no colapsa.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="unidades-modernas.html">← Unidades modernas</a>
+        <a class="boton" href="flujo-normal.html">Flujo normal y display →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Learn_web_development/Core/Styling_basics/Box_model">Para profundizar: El box model en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Maqueta · <a href="../index.html">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:0;padding:.5rem;font:1.1rem system-ui}.guia{inline-size:200px;block-size:.5rem;background:#bbb;margin:0 1rem .5rem}';
+    const pintar = () => {
+      marco.srcdoc = `<style>${base}${css.value}</style>
+        <div class="guia"></div>
+        <div class="caja">Mi caja</div>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>

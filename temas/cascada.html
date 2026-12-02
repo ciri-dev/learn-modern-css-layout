@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cascada, especificidad y herencia · Maqueta</title>
+  <meta name="description" content="Cómo decide CSS qué regla gana cuando varias se aplican al mismo elemento: orden de la cascada, especificidad y herencia.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Learn Modern CSS Layout</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Fundamentos</a> › Cascada
+      </nav>
+
+      <p><span class="insignia"><img src="../assets/baseline.svg" alt="Baseline" style="vertical-align: middle;"> Baseline: ampliamente disponible</span></p>
+
+      <h1>Cascada, especificidad y herencia</h1>
+      <p class="resumen">Cuando varias reglas CSS afectan al mismo elemento, la cascada decide cuál gana. Entenderla evita la mayoría de los "¿por qué no se aplica mi estilo?".</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>Las tres reglas apuntan al mismo texto con distinta especificidad. Mira cuál gana y luego mueve el orden de las reglas o cambia un selector.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">p {
+  color: crimson;
+}
+
+.destacado {
+  color: royalblue;
+}
+
+#especial {
+  color: seagreen;
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>El orden de la cascada</h2>
+        <p>Para decidir entre dos declaraciones en conflicto, el navegador compara en este orden y se detiene en el primer criterio que las distingue:</p>
+        <ol>
+          <li><strong>Origen e importancia:</strong> los estilos del navegador, los del usuario y los tuyos. Una declaración con <code>!important</code> le gana a una normal.</li>
+          <li><strong>Capas (<code>@layer</code>):</strong> una regla en una capa posterior gana a otra en una capa anterior, sin importar la especificidad.</li>
+          <li><strong>Especificidad:</strong> qué tan "preciso" es el selector.</li>
+          <li><strong>Orden de aparición:</strong> si todo lo demás empata, gana la última regla escrita.</li>
+        </ol>
+      </section>
+
+      <section class="pila">
+        <h2>Especificidad</h2>
+        <p>Se cuenta por niveles, de mayor a menor peso. Un nivel superior siempre gana a cualquier cantidad del inferior:</p>
+        <ul>
+          <li><code>style="..."</code> en línea: el más fuerte.</li>
+          <li>Identificadores: <code>#especial</code>.</li>
+          <li>Clases, atributos y pseudoclases: <code>.destacado</code>, <code>[type="text"]</code>, <code>:hover</code>.</li>
+          <li>Elementos y pseudoelementos: <code>p</code>, <code>::before</code>.</li>
+        </ul>
+        <p>Dos excepciones útiles: <code>:where()</code> siempre aporta cero especificidad, y <code>:is()</code> y <code>:not()</code> toman la del argumento más específico. El selector universal <code>*</code> aporta cero.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Herencia</h2>
+        <p>Algunas propiedades pasan de padres a hijos sin que escribas nada, como <code>color</code>, <code>font-family</code> o <code>line-height</code>. Otras no se heredan, como <code>margin</code>, <code>border</code> o <code>background</code>.</p>
+        <p>Puedes controlarlo con valores especiales: <code>inherit</code> fuerza la herencia, <code>initial</code> vuelve al valor por defecto de CSS, <code>unset</code> actúa como <code>inherit</code> o <code>initial</code> según la propiedad, y <code>revert</code> vuelve al estilo del navegador.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>Si tu regla no se aplica, abre las herramientas de desarrollo y mira el panel de estilos: las declaraciones que pierden aparecen tachadas. Antes de recurrir a <code>!important</code>, baja la especificidad de la regla que te molesta o usa <code>@layer</code>.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Buenas prácticas</h2>
+        <p>Usa selectores de clase simples y evita los identificadores para dar estilos: su especificidad es difícil de superar. Mantén la especificidad baja y pareja, y deja que el orden de aparición resuelva los empates. Más adelante verás cómo <a href="cascade-layers.html">cascade layers</a> te da control explícito sobre ese orden.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="../index.html#toc">&larr; Tabla de contenido</a>
+        <a class="boton" href="selectores-modernos.html">Selectores modernos →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts" target="_blank" rel="noreferrer noopener">Para profundizar: Resolver conflictos de CSS en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Learn Modern CSS Layout &#9679; <a href="../index.html">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font:1.1rem/1.6 system-ui}p{margin:0 0 .5rem}';
+    const pintar = () => {
+      marco.srcdoc = `<style>${base}${css.value}</style>
+        <p>Párrafo con <code>p</code></p>
+        <p class="destacado">Párrafo con <code>.destacado</code></p>
+        <p class="destacado" id="especial">Párrafo con <code>#especial</code></p>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>

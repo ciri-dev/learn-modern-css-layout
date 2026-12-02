@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Propiedades lógicas · Maqueta</title>
+  <meta name="description" content="Propiedades lógicas de CSS: margin-inline, padding-block, inline-size e inset. Layouts que se adaptan a cualquier idioma y dirección de escritura.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Maqueta</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Fundamentos</a> › Propiedades lógicas
+      </nav>
+
+      <p><span class="insignia">Baseline: ampliamente disponible</span></p>
+
+      <h1>Propiedades lógicas</h1>
+      <p class="resumen">En vez de pensar en izquierda y derecha, piensa en inicio y final del texto. Así tu diseño funciona en cualquier idioma.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>La nota usa solo propiedades lógicas. Cambia <code>direction</code> a <code>rtl</code> y el borde y el margen pasan al otro lado solos. Luego prueba <code>writing-mode: vertical-rl</code>.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">html {
+  direction: ltr;
+}
+
+.nota {
+  border-inline-start: 6px solid lightseagreen;
+  padding-inline: 1rem;
+  padding-block: 0.5rem;
+  margin-inline-start: 2rem;
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Ejes en lugar de direcciones</h2>
+        <p>Las propiedades físicas (<code>left</code>, <code>right</code>, <code>top</code>, <code>bottom</code>) apuntan a lados de la pantalla. Las lógicas siguen dos ejes que dependen del idioma:</p>
+        <ul>
+          <li><strong>Eje en línea (inline):</strong> la dirección en que corre el texto. En español va de izquierda a derecha; en árabe, de derecha a izquierda.</li>
+          <li><strong>Eje de bloque (block):</strong> la dirección en que se apilan los párrafos. En la mayoría de idiomas, de arriba hacia abajo.</li>
+        </ul>
+        <p>"Inicio" y "final" (<code>start</code> y <code>end</code>) son los extremos de cada eje.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Equivalencias</h2>
+        <ul>
+          <li><code>width</code> y <code>height</code> → <code>inline-size</code> y <code>block-size</code></li>
+          <li><code>margin-left</code> → <code>margin-inline-start</code></li>
+          <li><code>margin-left</code> y <code>margin-right</code> → <code>margin-inline</code></li>
+          <li><code>padding-top</code> y <code>padding-bottom</code> → <code>padding-block</code></li>
+          <li><code>border-left</code> → <code>border-inline-start</code></li>
+          <li><code>top</code>, <code>right</code>, <code>bottom</code> y <code>left</code> → <code>inset-block-start</code>, <code>inset-inline-end</code>, etc.</li>
+          <li><code>top: 0; right: 0; bottom: 0; left: 0</code> → <code>inset: 0</code></li>
+          <li><code>text-align: left</code> → <code>text-align: start</code></li>
+        </ul>
+        <p><code>margin-inline</code>, <code>padding-block</code> y similares aceptan uno o dos valores: el primero para el inicio y el segundo para el final.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Por qué importan</h2>
+        <p>Si tu sitio se traduce a un idioma de derecha a izquierda, como árabe o hebreo, un diseño con propiedades lógicas se refleja solo, sin duplicar CSS. Lo mismo ocurre con los modos de escritura verticales, como el japonés tradicional. Este sitio ya las usa en todo su CSS.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>Las abreviaturas como <code>margin: 1rem 2rem</code> siguen siendo físicas (arriba, derecha, abajo, izquierda). Para usar valores lógicos escribe <code>margin-block</code> y <code>margin-inline</code>. Y propiedades como <code>transform</code> o <code>background-position</code> también son físicas.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usarlas</h2>
+        <p>Úsalas por defecto para espaciados, tamaños y posicionamiento del layout. Reserva las físicas para cosas realmente atadas a la pantalla, como la dirección de una sombra o la posición de una imagen de fondo.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="flujo-normal.html">← Flujo normal</a>
+        <a class="boton" href="centrar-elementos.html">Centrar elementos →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Web/CSS/CSS_logical_properties_and_values">Para profundizar: Propiedades lógicas en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Maqueta · <a href="../index.html">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font:1.1rem/1.5 system-ui}';
+    const pintar = () => {
+      marco.srcdoc = `<style>${base}${css.value}</style>
+        <p class="nota">Esta nota tiene un borde al inicio del texto.</p>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>
