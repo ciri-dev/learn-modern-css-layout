@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>position | Learn Modern CSS Layout</title>
+  <meta name="description" content="La propiedad position de CSS: static, relative, absolute, fixed y sticky. Cómo funcionan inset y z-index y cuándo conviene usarlas.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Learn Modern CSS Layout</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Layout</a> › position
+      </nav>
+
+      <p><span class="insignia">Baseline: ampliamente disponible</span></p>
+
+      <h1>position</h1>
+      <p class="resumen">Saca un elemento del flujo normal o lo ancla a un punto concreto. Es ideal para detalles y superposiciones, no para armar el layout completo.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>La caja está en <code>absolute</code> y se ancla al contenedor porque este tiene <code>position: relative</code>. Quita esa línea del contenedor y verás que la caja salta a la esquina de toda la ventana. Prueba también <code>relative</code> y <code>static</code> en la caja.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">.contenedor {
+  position: relative;
+  block-size: 10rem;
+  border: 2px dashed lightseagreen;
+}
+
+.caja {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  padding: 0.75rem;
+  background: lightseagreen;
+  color: white;
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Los cinco valores</h2>
+        <ul>
+          <li><code>static</code>: el valor por defecto. El elemento sigue el <a href="flujo-normal.html">flujo normal</a> e ignora <code>inset</code> y <code>z-index</code>.</li>
+          <li><code>relative</code>: sigue en el flujo y conserva su espacio, pero puedes desplazarlo con <code>inset</code>. Su uso más común es servir de referencia a hijos con <code>absolute</code>.</li>
+          <li><code>absolute</code>: sale del flujo y no ocupa espacio. Se posiciona respecto a su ancestro posicionado más cercano, es decir, el primero que tenga un <code>position</code> distinto de <code>static</code>.</li>
+          <li><code>fixed</code>: sale del flujo y se ancla a la ventana, así que no se mueve al hacer scroll.</li>
+          <li><code>sticky</code>: se comporta como <code>relative</code> hasta que el scroll alcanza un umbral, y entonces se queda pegado dentro de su contenedor.</li>
+        </ul>
+      </section>
+
+      <section class="pila">
+        <h2><code>inset</code>: dónde colocarlo</h2>
+        <p>Indica la distancia a los bordes de la referencia. <code>inset: 0</code> equivale a <code>top</code>, <code>right</code>, <code>bottom</code> y <code>left</code> en 0. También hay versiones lógicas, como <code>inset-block-start</code> e <code>inset-inline-end</code>, que se adaptan al idioma; las viste en <a href="propiedades-logicas.html">propiedades lógicas</a>.</p>
+      </section>
+
+      <section class="pila">
+        <h2><code>sticky</code> en la práctica</h2>
+        <p>Es perfecta para cabeceras y encabezados de tabla que se quedan visibles al hacer scroll. Solo necesita un umbral:</p>
+        <p><code>.cabecera { position: sticky; inset-block-start: 0; }</code></p>
+      </section>
+
+      <section class="pila">
+        <h2><code>z-index</code>: qué queda encima</h2>
+        <p>Cuando dos elementos se superponen, <code>z-index</code> decide cuál se ve delante. Un número mayor queda encima. Funciona en elementos posicionados (y en hijos de flex o grid), no en elementos <code>static</code> normales.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>Si un <code>z-index</code> alto "no funciona", casi siempre hay un contexto de apilamiento de por medio: un ancestro con <code>position</code> y <code>z-index</code>, <code>opacity</code> menor que 1 o <code>transform</code> encierra a sus hijos. Dentro de ese contexto no pueden superar a elementos de fuera. Y <code>sticky</code> deja de funcionar si algún ancestro tiene <code>overflow: hidden</code> o <code>auto</code>.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usarlo</h2>
+        <p>Úsalo para insignias, iconos sobre imágenes, cabeceras pegajosas y elementos superpuestos. Para armar columnas y filas, prefiere <a href="flexbox.html">flexbox</a> o <a href="grid.html">grid</a>. Para diálogos y menús emergentes, el elemento <code>&lt;dialog&gt;</code> y el atributo <code>popover</code> ya resuelven buena parte del trabajo.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="centrar-elementos.html">← Centrar elementos</a>
+        <a class="boton" href="flexbox.html">Flexbox →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Web/CSS/position" target="_blank" rel="noreferrer">Para profundizar: position en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Learn Modern CSS Layout &#9679; <a href="../index.html#toc">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font:1.1rem system-ui}';
+    const pintar = () => {
+      marco.srcdoc = `<style>${base}${css.value}</style>
+        <div class="contenedor">
+          <p>Contenido del contenedor</p>
+          <div class="caja">Caja</div>
+        </div>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>

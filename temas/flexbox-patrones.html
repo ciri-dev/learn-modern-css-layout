@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flexbox: patrones y gap | Learn Modern CSS Layout</title>
+  <meta name="description" content="Patrones comunes de Flexbox: barras de navegación, tarjetas que se ajustan con flex-wrap, el atajo flex y el espaciado con gap.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Learn Modern CSS Layout</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Layout</a> › Flexbox: patrones
+      </nav>
+
+      <p><span class="insignia">Baseline: ampliamente disponible</span></p>
+
+      <h1>Flexbox: patrones y gap</h1>
+      <p class="resumen">Con lo básico de <a href="flexbox.html">Flexbox</a> ya puedes resolver casi todos los layouts de una dimensión. Estos son los patrones que más vas a repetir.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>Las tarjetas se reparten el espacio y saltan de línea solas cuando no caben. Cambia el <code>8rem</code> de <code>flex</code> por <code>12rem</code> y mira cómo cambia el número de tarjetas por fila.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.tarjeta {
+  flex: 1 1 8rem;
+  padding: 1rem;
+  background: lightseagreen;
+  color: white;
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2><code>gap</code>: separar sin márgenes</h2>
+        <p><code>gap</code> añade espacio solo entre los elementos, no en los bordes del contenedor. Evita los trucos de márgenes que había que quitar al primero o al último, y como no colapsa, el resultado es predecible. Acepta dos valores: <code>gap: 1rem 2rem</code> es filas y columnas.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Patrón 1: barra de navegación</h2>
+        <p>El logo a un lado y los enlaces al otro:</p>
+        <p><code>.barra { display: flex; align-items: center; gap: 1rem; }</code></p>
+        <p><code>.barra .ultimo { margin-inline-start: auto; }</code></p>
+        <p>Un margen <code>auto</code> dentro de un contenedor flex absorbe todo el espacio libre, así que empuja al elemento (y a los que le siguen) hasta el final. Es más simple que repartir con <code>justify-content: space-between</code> cuando tienes más de dos grupos.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Patrón 2: tarjetas que se ajustan</h2>
+        <p>Es el de la demo: <code>flex-wrap: wrap</code> en el contenedor y <code>flex: 1 1 8rem</code> en cada tarjeta. Significa "empieza en 8rem, crece si sobra espacio y encógete si falta". Sin media queries, el número de columnas se adapta al ancho disponible.</p>
+        <p>El atajo <code>flex</code> agrupa tres propiedades: <code>flex-grow</code>, <code>flex-shrink</code> y <code>flex-basis</code>.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Patrón 3: un elemento que ocupa lo que sobra</h2>
+        <p>Un campo de búsqueda con su botón:</p>
+        <p><code>.buscador { display: flex; gap: 0.5rem; }</code></p>
+        <p><code>.buscador input { flex: 1; }</code></p>
+        <p>El campo se estira hasta llenar el espacio y el botón mantiene su tamaño natural.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Patrón 4: pie al fondo</h2>
+        <p>En un contenedor con <code>display: flex; flex-direction: column;</code> y una altura mínima, un margen <code>auto</code> empuja un elemento hacia abajo:</p>
+        <p><code>.tarjeta-pie { margin-block-start: auto; }</code></p>
+        <p>Es útil para que los botones de varias tarjetas queden alineados abajo aunque el texto tenga distinto largo.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>Con <code>flex-grow</code> la última fila incompleta se estira para llenar el ancho, y sus tarjetas quedan más anchas que las de arriba. Si quieres columnas alineadas en filas y columnas, <a href="grid.html">CSS Grid</a> es la herramienta correcta. Además, los elementos flex no se encogen por debajo de su contenido; si un texto largo desborda, añade <code>min-inline-size: 0</code> al elemento.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usarlos</h2>
+        <p>Flexbox brilla en componentes: barras, filas de botones, tarjetas, formularios en línea. Piensa en una sola dirección a la vez. Cuando necesites controlar filas y columnas juntas, pasa a grid.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="flexbox.html">← Flexbox</a>
+        <a class="boton" href="grid.html">CSS Grid →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Web/CSS/flex" target="_blank" rel="noreferrer">Para profundizar: flex en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Learn Modern CSS Layout &#9679; <a href="../index.html#toc">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font:1.1rem system-ui}';
+    const pintar = () => {
+      marco.srcdoc = `<style>${base}${css.value}</style>
+        <div class="fila">
+          <div class="tarjeta">Uno</div>
+          <div class="tarjeta">Dos</div>
+          <div class="tarjeta">Tres</div>
+          <div class="tarjeta">Cuatro</div>
+          <div class="tarjeta">Cinco</div>
+        </div>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>

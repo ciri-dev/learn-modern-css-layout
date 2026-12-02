@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>aspect-ratio y object-fit · Maqueta</title>
+  <meta name="description" content="Controla las proporciones de imágenes, videos y tarjetas con aspect-ratio, object-fit y object-position, y evita saltos de layout al cargar.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Maqueta</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Layout</a> › aspect-ratio
+      </nav>
+
+      <p><span class="insignia">Baseline: ampliamente disponible</span></p>
+
+      <h1>aspect-ratio y object-fit</h1>
+      <p class="resumen">Define la proporción de una caja y decide cómo se ajusta una imagen dentro de ella, sin trucos con padding ni imágenes deformadas.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>La imagen original es ancha y rectangular. Aquí se encaja en un cuadrado con <code>cover</code>, que recorta los lados. Prueba <code>contain</code> (se ve entera, con espacio libre), <code>fill</code> (se deforma) y <code>object-position: left</code>.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">.foto {
+  inline-size: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+  background: #ddd;
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2><code>aspect-ratio</code></h2>
+        <p>Fija la relación entre ancho y alto: <code>aspect-ratio: 16 / 9</code>, <code>1 / 1</code> o <code>4 / 3</code>. Basta con definir una de las dos dimensiones; la otra se calcula. Sirve para tarjetas, miniaturas, videos incrustados y cualquier caja que deba conservar su forma al cambiar de tamaño.</p>
+        <p>También reserva el espacio antes de que cargue el contenido, lo que evita que la página "salte" cuando llegan las imágenes.</p>
+      </section>
+
+      <section class="pila">
+        <h2><code>object-fit</code> y <code>object-position</code></h2>
+        <p>Aplican a elementos como <code>img</code> y <code>video</code> y deciden cómo se ajusta el contenido a su caja:</p>
+        <ul>
+          <li><code>fill</code>: el valor por defecto. Estira la imagen para llenar la caja y la deforma.</li>
+          <li><code>cover</code>: llena la caja sin deformar y recorta lo que sobre. Es la opción más usada para fotos.</li>
+          <li><code>contain</code>: muestra la imagen completa sin deformar, dejando espacio libre si las proporciones no coinciden. Ideal para logos.</li>
+          <li><code>none</code> y <code>scale-down</code>: mantienen el tamaño original o lo reducen solo si no cabe.</li>
+        </ul>
+        <p><code>object-position</code> elige qué parte se muestra cuando hay recorte, por ejemplo <code>object-position: top</code> para mantener visible una cara.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Imágenes responsivas</h2>
+        <p>Esta regla evita que cualquier imagen desborde su contenedor y conserva su proporción:</p>
+        <p><code>img { max-inline-size: 100%; block-size: auto; }</code></p>
+        <p>Indica además <code>width</code> y <code>height</code> en el HTML (<code>&lt;img src="..." width="800" height="450" alt="..."&gt;</code>). Los navegadores calculan con ellos la proporción y reservan el espacio antes de que la imagen cargue.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Videos e iframes</h2>
+        <p>Para un video incrustado que se adapta al ancho: <code>iframe { inline-size: 100%; aspect-ratio: 16 / 9; }</code>. Reemplaza al viejo truco del contenedor con <code>padding-top: 56.25%</code>.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>Si fijas ancho y alto a la vez, <code>aspect-ratio</code> deja de tener efecto, porque ya no hay nada que calcular. Y si el contenido de la caja es más grande que la proporción, la caja crece para contenerlo; para evitarlo, añade <code>overflow: hidden</code> o <code>min-block-size: 0</code>. Además, <code>object-fit</code> no funciona con imágenes de fondo (<code>background-image</code>); allí se usa <code>background-size</code>.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usarlos</h2>
+        <ul>
+          <li><code>cover</code> con <code>aspect-ratio</code>: tarjetas, avatares y galerías con fotos de distintos tamaños.</li>
+          <li><code>contain</code>: logos y capturas que no deben recortarse.</li>
+          <li><code>aspect-ratio</code> en una caja vacía: marcadores de carga y videos incrustados.</li>
+        </ul>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="flexbox-vs-grid.html">← Flexbox o Grid</a>
+        <a class="boton" href="mobile-first.html">Mobile first →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Web/CSS/aspect-ratio">Para profundizar: aspect-ratio en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Maqueta · <a href="../index.html">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem}img{display:block;max-inline-size:100%}';
+    // Imagen de ejemplo incrustada (400x200): así la demo no depende de archivos externos
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200">'
+      + '<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#20b2aa"/><stop offset="1" stop-color="#2e6f9e"/></linearGradient></defs>'
+      + '<rect width="400" height="200" fill="url(#g)"/>'
+      + '<circle cx="200" cy="100" r="60" fill="#fff" fill-opacity=".85"/>'
+      + '<text x="10" y="24" font-family="sans-serif" font-size="16" fill="#fff">izquierda</text>'
+      + '<text x="390" y="24" text-anchor="end" font-family="sans-serif" font-size="16" fill="#fff">derecha</text>'
+      + '</svg>';
+    const src = 'data:image/svg+xml,' + encodeURIComponent(svg);
+    const pintar = () => {
+      marco.srcdoc = `<style>${base}${css.value}</style>
+        <img class="foto" src="${src}" alt="Imagen de ejemplo, ancha, con un círculo blanco en el centro">`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>

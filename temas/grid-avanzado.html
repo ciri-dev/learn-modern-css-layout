@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grid avanzado | Learn Modern CSS Layout</title>
+  <meta name="description" content="CSS Grid avanzado: auto-fit y auto-fill con minmax(), áreas con nombre con grid-template-areas y subgrid para alinear contenido entre tarjetas.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Learn Modern CSS Layout</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Layout</a> › Grid avanzado
+      </nav>
+
+      <p><span class="insignia">Baseline: subgrid desde 2023</span></p>
+
+      <h1>Grid avanzado</h1>
+      <p class="resumen">Tres herramientas que llevan Grid de "una cuadrícula fija" a layouts que se adaptan solos: columnas automáticas, áreas con nombre y subgrid.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>Las columnas se crean según el espacio disponible, sin media queries. Cambia <code>auto-fit</code> por <code>auto-fill</code>: con pocas tarjetas, <code>auto-fill</code> deja columnas vacías a la derecha. Sube <code>4rem</code> a <code>10rem</code> para que las tarjetas salten de fila.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr));
+  gap: 0.75rem;
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Columnas que se adaptan: <code>auto-fit</code> y <code>minmax()</code></h2>
+        <p><code>minmax(16rem, 1fr)</code> dice "cada columna mide al menos 16rem y se estira para repartir el espacio sobrante". Con <code>repeat(auto-fit, ...)</code>, el navegador calcula cuántas columnas caben. Es el patrón de galería más útil de CSS:</p>
+        <pre style="overflow-x: auto"><code>.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}</code></pre>
+        <p>El <code>min(100%, 16rem)</code> evita que la columna desborde en pantallas más estrechas que 16rem. Es lo que usa la tabla de contenido de este sitio.</p>
+        <p>La diferencia entre las dos palabras: <code>auto-fill</code> conserva las columnas vacías, y <code>auto-fit</code> las colapsa para que las existentes se estiren.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Áreas con nombre</h2>
+        <p>Defines el layout dibujándolo con texto, y luego asignas cada elemento a su área:</p>
+        <pre style="overflow-x: auto"><code>.pagina {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  grid-template-areas:
+    "cabecera cabecera"
+    "lateral  contenido"
+    "pie      pie";
+}
+
+.cabecera  { grid-area: cabecera; }
+.lateral   { grid-area: lateral; }
+.contenido { grid-area: contenido; }
+.pie       { grid-area: pie; }</code></pre>
+        <p>Así el layout se lee de un vistazo y reordenarlo en pantallas pequeñas es cambiar solo el texto de <code>grid-template-areas</code>. Un punto (<code>.</code>) marca una celda vacía.</p>
+      </section>
+
+      <section class="pila">
+        <h2><code>subgrid</code>: alinear por dentro</h2>
+        <p>Imagina tarjetas con título, texto y botón, y textos de largo distinto: los botones quedan a alturas diferentes. Con <code>subgrid</code>, cada tarjeta hereda las filas de la rejilla padre, así que los títulos, los textos y los botones de todas las tarjetas se alinean entre sí:</p>
+        <pre style="overflow-x: auto"><code>.tarjeta {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+}</code></pre>
+        <p>Funciona también con columnas, con <code>grid-template-columns: subgrid</code>.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p><code>auto-fit</code> y <code>auto-fill</code> solo funcionan cuando el tamaño de cada columna es fijo o un <code>minmax()</code> con mínimo definido. No se pueden usar con una columna <code>1fr</code> sola, porque el navegador no sabría cuántas caben.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usarlos</h2>
+        <ul>
+          <li><code>auto-fit</code> con <code>minmax()</code>: galerías y listados de tarjetas que se adaptan al ancho.</li>
+          <li>Áreas con nombre: layouts de página que quieres entender de un vistazo.</li>
+          <li><code>subgrid</code>: cuando elementos internos de distintas tarjetas deben alinearse entre sí.</li>
+        </ul>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="grid.html">← CSS Grid</a>
+        <a class="boton" href="flexbox-vs-grid.html">Flexbox o Grid →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Web/CSS/grid-template-areas" target="_blank" rel="noreferrer">Para profundizar: grid-template-areas en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Learn Modern CSS Layout &#9679; <a href="../index.html#toc">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font:1.1rem system-ui}.rejilla>*{background:lightseagreen;color:white;padding:1rem}';
+    const pintar = () => {
+      marco.srcdoc = `<style>${base}${css.value}</style>
+        <div class="rejilla">
+          <div>Uno</div>
+          <div>Dos</div>
+          <div>Tres</div>
+        </div>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flexbox o Grid | Learn Modern CSS Layout</title>
+  <meta name="description" content="Cuándo usar Flexbox y cuándo CSS Grid: diferencias, preguntas para decidir y ejemplos de cada uno, y cómo combinarlos.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Learn Modern CSS Layout</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Layout</a> › Flexbox o Grid
+      </nav>
+
+      <p><span class="insignia">Baseline: ampliamente disponible</span></p>
+
+      <h1>Flexbox o Grid</h1>
+      <p class="resumen">No compiten: resuelven problemas distintos. Elegir bien se reduce a una pregunta sobre quién manda, el contenido o el layout.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>Los mismos seis elementos, con textos de distinto largo. Con flexbox cada uno ocupa lo que necesita y las filas no se alinean entre sí. Comenta el bloque flex y activa el de grid, y las columnas quedarán alineadas.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">.contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Prueba con grid:
+.contenedor {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+*/</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>La diferencia en una frase</h2>
+        <p><strong>Flexbox</strong> trabaja en una dimensión, una fila o una columna a la vez, y deja que el tamaño del contenido decida cómo se reparte el espacio. <strong>Grid</strong> trabaja en dos dimensiones, filas y columnas juntas, y tú defines primero la estructura y luego colocas el contenido en ella.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Preguntas para decidir</h2>
+        <ul>
+          <li>¿Necesitas que los elementos se alineen tanto en filas como en columnas? <strong>Grid.</strong></li>
+          <li>¿Es una sola fila o columna de elementos con su tamaño natural? <strong>Flexbox.</strong></li>
+          <li>¿Quieres que el contenido decida cuánto espacio ocupa? <strong>Flexbox.</strong></li>
+          <li>¿Quieres definir tú las columnas y que el contenido se adapte a ellas? <strong>Grid.</strong></li>
+        </ul>
+      </section>
+
+      <section class="pila">
+        <h2>Ejemplos típicos</h2>
+        <ul>
+          <li>Barra de navegación, fila de botones, etiqueta con icono, formulario en línea: <a href="flexbox-patrones.html">Flexbox</a>.</li>
+          <li>Layout de página, galería de tarjetas, tabla de contenido, calendario: <a href="grid.html">Grid</a>.</li>
+          <li>Centrar un elemento en los dos ejes: cualquiera de los dos; con grid es una línea.</li>
+        </ul>
+      </section>
+
+      <section class="pila">
+        <h2>Combinarlos</h2>
+        <p>Lo normal es usar los dos en la misma página: grid para la estructura general y flexbox dentro de cada componente. Por ejemplo, una galería con grid donde cada tarjeta es un contenedor flex en columna para empujar su botón hacia abajo. Un ítem de grid puede ser a la vez un contenedor flex o grid.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>Si estás usando flexbox con anchos en porcentaje y márgenes calculados para simular columnas, estás forzando una herramienta que no es. Esa es la señal para pasar a grid. Y al revés: si usas grid solo para poner tres botones en fila, flexbox es más simple.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usar cada uno</h2>
+        <p>Empieza por flexbox para componentes pequeños y por grid para la estructura de la página o cuando la alineación en dos ejes importe. Con la práctica, la decisión se vuelve automática.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="grid-avanzado.html">← Grid avanzado</a>
+        <a class="boton" href="aspect-ratio.html">aspect-ratio y object-fit →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Web/CSS/CSS_flexible_box_layout" target="_blank" rel="noreferrer">Para profundizar: Flexbox en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Learn Modern CSS Layout &#9679; <a href="../index.html#toc">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font:1.1rem system-ui}.contenedor>*{background:lightseagreen;color:white;padding:0.75rem}';
+    const pintar = () => {
+      marco.srcdoc = `<style>${base}${css.value}</style>
+        <div class="contenedor">
+          <div>Uno</div>
+          <div>Dos tres</div>
+          <div>Cuatro cinco seis</div>
+          <div>Siete</div>
+          <div>Ocho nueve</div>
+          <div>Diez</div>
+        </div>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>

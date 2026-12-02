@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Grid | Learn Modern CSS Layout</title>
+  <meta name="description" content="Fundamentos de CSS Grid: display grid, columnas con fr y repeat(), gap, y cómo colocar elementos con grid-column y span.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Learn Modern CSS Layout</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Layout</a> › CSS Grid
+      </nav>
+
+      <p><span class="insignia">Baseline: ampliamente disponible</span></p>
+
+      <h1>CSS Grid</h1>
+      <p class="resumen">Flexbox ordena en una dirección. Grid controla filas y columnas a la vez, y es la herramienta natural para el layout de una página.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>Una rejilla de tres columnas iguales, donde un elemento ocupa dos. Cambia <code>repeat(3, 1fr)</code> por <code>repeat(4, 1fr)</code>, o la columna de <code>.destacada</code> por <code>1 / -1</code> para que ocupe toda la fila.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">.rejilla {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.destacada {
+  grid-column: span 2;
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Contenedor e ítems</h2>
+        <p>Igual que en flexbox, <code>display: grid</code> va en el contenedor y afecta a sus hijos directos, que pasan a ser <em>grid items</em>. Pero ahora tú defines una cuadrícula y los ítems se acomodan en sus celdas.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Columnas: <code>fr</code> y <code>repeat()</code></h2>
+        <p><code>grid-template-columns</code> define las columnas. La unidad <code>fr</code> es una fracción del espacio libre: <code>1fr 2fr</code> crea dos columnas donde la segunda es el doble de ancha. Se puede combinar con medidas fijas: <code>16rem 1fr</code> es una barra lateral de 16rem y un contenido que ocupa el resto.</p>
+        <p><code>repeat(3, 1fr)</code> es la forma corta de escribir <code>1fr 1fr 1fr</code>.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Espacio y filas</h2>
+        <p><code>gap</code> funciona igual que en flexbox y separa filas y columnas. No necesitas declarar las filas: se crean solas según haya ítems. Para controlar su altura mínima, usa <code>grid-auto-rows</code>, por ejemplo <code>grid-auto-rows: minmax(5rem, auto)</code>.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Colocar ítems</h2>
+        <p>Por defecto cada ítem ocupa la siguiente celda libre. Para cambiarlo:</p>
+        <ul>
+          <li><code>grid-column: span 2</code>: ocupa dos columnas desde donde está.</li>
+          <li><code>grid-column: 1 / -1</code>: va desde la primera línea hasta la última, es decir, toda la fila. Las líneas se numeran desde 1, y <code>-1</code> es la última.</li>
+          <li><code>grid-row: span 2</code>: lo mismo, pero en filas.</li>
+        </ul>
+      </section>
+
+      <section class="pila">
+        <h2>Alinear</h2>
+        <p>Las propiedades de alineación de flexbox también funcionan aquí. <code>place-items: center</code> centra cada ítem dentro de su celda, y <code>justify-content</code> y <code>align-content</code> reparten la cuadrícula completa dentro del contenedor.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>Una columna <code>1fr</code> no se encoge por debajo del contenido más ancho que tenga, como una imagen grande o una línea de código, y puede desbordar. La solución es <code>minmax(0, 1fr)</code>, que permite que la columna se reduzca.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usarlo</h2>
+        <p>Úsalo para layouts de página (cabecera, barra lateral, contenido, pie), galerías y cualquier diseño donde las filas y las columnas deban alinearse entre sí. Este mismo sitio usa grid para el <code>body</code> y para la tabla de contenido.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="flexbox-patrones.html">← Flexbox: patrones</a>
+        <a class="boton" href="grid-avanzado.html">Grid avanzado →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Web/CSS/CSS_grid_layout" target="_blank" rel="noreferrer">Para profundizar: CSS Grid en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Learn Modern CSS Layout &#9679; <a href="../index.html#toc">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font:1.1rem system-ui}.rejilla>*{background:lightseagreen;color:white;padding:1rem}';
+    const pintar = () => {
+      marco.srcdoc = `<style>${base}${css.value}</style>
+        <div class="rejilla">
+          <div>Uno</div>
+          <div class="destacada">Dos (destacada)</div>
+          <div>Tres</div>
+          <div>Cuatro</div>
+          <div>Cinco</div>
+          <div>Seis</div>
+        </div>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>
