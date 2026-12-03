@@ -14,7 +14,7 @@
   <header class="cabecera">
     <div class="pagina">
       <a class="marca" href="index.html">Learn Modern CSS Layout</a>
-      <span class="insignia">CSS moderno paso a paso</span>
+      <span class="insignia"><a class="enlace-github" href="https://github.com/ciri-dev/learn-modern-css-layout" target="_blank" rel="noreferrer" aria-label="Ver el repositorio de Learn Modern CSS Layout en GitHub"><img src="https://cdn.simpleicons.org/github" alt="">Ver repositorio</a></span>
     </div>
   </header>
 
@@ -84,7 +84,7 @@
           <ul class="toc">
             <li><a class="boton" href="temas/transiciones-animaciones.html">Transiciones y animaciones</a></li>
             <li><a class="boton" href="temas/view-transitions.html">View transitions y scroll</a></li>
-            <li><a class="boton" href="temas/accesibilidad-css.html">Accesibilidad en CSS</a></li>
+            <li><a class="boton" href="temas/accesibilidad.html">Accesibilidad en CSS</a></li>
             <li><a class="boton" href="temas/frameworks.html">Frameworks CSS</a></li>
           </ul>
         </div>
@@ -99,8 +99,13 @@
   <footer class="pie">
     <div class="pagina">
       <p>Inspirado en <a href="https://learnlayout.com/" target="_blank" rel="noreferrer">Learn Layout</a>, actualizado para el CSS moderno.</p>
+      <p>&copy; <span class="year"></span> Ciro Rivera | <a href="https://github.com/ciri-dev/" target="_blank" rel="noreferrer">ciri-dev</a> - All rights reserved.</p>
     </div>
   </footer>
 
+  <script>
+    const year = new Date().getFullYear();
+    document.querySelector('.year').textContent = year;
+  </script>
 </body>
 </html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>View transitions y animaciones con scroll | Learn Modern CSS Layout</title>
+  <meta name="description" content="View transitions y animaciones guiadas por scroll en CSS: transiciones suaves entre estados y páginas, y animation-timeline con scroll() y view().">
+  <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Learn Modern CSS Layout</a>
+      <span class="insignia"><a class="enlace-github" href="https://github.com/ciri-dev/learn-modern-css-layout" target="_blank" rel="noreferrer" aria-label="Ver el repositorio de Learn Modern CSS Layout en GitHub"><img src="https://cdn.simpleicons.org/github" alt="">Ver repositorio</a></span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Extras</a> › View transitions y scroll
+      </nav>
+
+      <p><span class="insignia"><img src="../assets/baseline.svg" alt=""> Funciones recientes: revisa Baseline</span></p>
+
+      <h1>View transitions y animaciones con scroll</h1>
+      <p class="resumen">Dos herramientas nuevas para animar sin JavaScript pesado: transiciones suaves entre estados o páginas, y animaciones que avanzan con el scroll.</p>
+
+      <div class="aviso">
+        <p><strong>Compatibilidad:</strong> estas funciones son recientes y su soporte no es igual en todos los navegadores. Úsalas como mejora progresiva: si no están disponibles, la página debe funcionar igual, solo que sin el efecto. Antes de usarlas, revisa su estado en <a href="https://web.dev/baseline" target="_blank" rel="noreferrer">Baseline</a>.</p>
+      </div>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>Desplázate dentro del resultado: la barra superior crece según avanza el scroll, sin una línea de JavaScript. Si no ves la barra, tu navegador aún no admite <code>animation-timeline</code>. Prueba a cambiar <code>scroll()</code> por <code>scroll(root)</code>, o el color de fondo.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">@supports (animation-timeline: scroll()) {
+  .progreso {
+    position: fixed;
+    inset: 0 0 auto 0;
+    block-size: 0.35rem;
+    background: lightseagreen;
+    transform-origin: left;
+    animation: crecer linear;
+    animation-timeline: scroll();
+  }
+}
+
+@keyframes crecer {
+  from { scale: 0 1; }
+  to   { scale: 1 1; }
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>View transitions en la misma página</h2>
+        <p>Cuando el contenido cambia (se filtra una lista, se abre un detalle), el navegador puede fotografiar el estado anterior y el nuevo y animar entre los dos. Se activa con una línea de JavaScript que envuelve el cambio:</p>
+        <pre style="overflow-x: auto"><code>document.startViewTransition(() =&gt; {
+  actualizarPagina();
+});</code></pre>
+        <p>Por defecto el cambio es un fundido. Para animar el movimiento de un elemento concreto entre estados, le das el mismo nombre en ambos con <code>view-transition-name: tarjeta</code>. Y puedes personalizar la animación con los pseudoelementos <code>::view-transition-old()</code> y <code>::view-transition-new()</code>.</p>
+      </section>
+
+      <section class="pila">
+        <h2>View transitions entre páginas</h2>
+        <p>En un sitio de varias páginas como este, también se puede animar la navegación de una página a otra. No necesita JavaScript: basta con activar la opción en el CSS de las dos páginas, siempre que sean del mismo origen:</p>
+        <pre style="overflow-x: auto"><code>@view-transition {
+  navigation: auto;
+}</code></pre>
+        <p>Si el navegador no lo admite, la navegación funciona como siempre.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Animaciones guiadas por scroll</h2>
+        <p>Una animación normal avanza con el tiempo. Con <code>animation-timeline</code>, avanza con el scroll. Hay dos líneas de tiempo:</p>
+        <ul>
+          <li><code>scroll()</code>: el progreso depende de cuánto se ha desplazado un contenedor, ideal para barras de progreso de lectura, como la de la demo.</li>
+          <li><code>view()</code>: el progreso depende de la posición de un elemento al entrar y salir de la pantalla, ideal para que los elementos aparezcan al llegar a ellos.</li>
+        </ul>
+        <p>Con <code>animation-range</code> eliges en qué tramo ocurre la animación, por ejemplo <code>animation-range: entry 0% cover 40%</code>.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>Envuelve las animaciones en <code>@supports (animation-timeline: scroll())</code> y en <code>@media (prefers-reduced-motion: no-preference)</code>. Los efectos ligados al scroll pueden marear a algunas personas. Y no hagas depender contenido esencial de ellos: por ejemplo, no dejes un texto en <code>opacity: 0</code> a la espera de que una animación lo muestre.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usarlas</h2>
+        <p>Como detalle que mejora la experiencia: navegación fluida entre páginas, barras de progreso y revelado de elementos. Si necesitas algo que funcione con garantías en todos los navegadores, usa las <a href="transiciones-animaciones.html">transiciones y animaciones</a> clásicas.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="transiciones-animaciones.html">← Transiciones y animaciones</a>
+        <a class="boton" href="accesibilidad.html">Accesibilidad en CSS →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API" target="_blank" rel="noreferrer">Para profundizar: View Transition API en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Learn Modern CSS Layout &#9679; <a href="../index.html#toc">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font:1rem/1.6 system-ui}';
+    const parrafos = Array.from({ length: 12 }, (_, i) =>
+      `<p>Párrafo ${i + 1}. Sigue desplazándote para ver cómo avanza la barra de la parte superior.</p>`).join('');
+    const pintar = () => {
+      marco.srcdoc = `<meta name="viewport" content="width=device-width, initial-scale=1"><style>${base}${css.value}</style>
+        <div class="progreso"></div>${parrafos}`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>

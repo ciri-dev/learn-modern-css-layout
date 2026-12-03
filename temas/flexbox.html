@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Flexbox | Learn Modern CSS Layout</title>
-  <meta name="description" content="Flexbox en CSS: alinea y distribuye elementos en una sola dimensión con display: flex, gap, justify-content y align-items.">
+  <meta name="description" content="Flexbox en CSS: alinea y distribuye elementos en una sola dimensión con display: flex, flex-direction, justify-content, align-items, flex-wrap y gap.">
+  <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -12,7 +14,7 @@
   <header class="cabecera">
     <div class="pagina">
       <a class="marca" href="../index.html">Learn Modern CSS Layout</a>
-      <span class="insignia">CSS moderno paso a paso</span>
+      <span class="insignia"><a class="enlace-github" href="https://github.com/ciri-dev/learn-modern-css-layout" target="_blank" rel="noreferrer" aria-label="Ver el repositorio de Learn Modern CSS Layout en GitHub"><img src="https://cdn.simpleicons.org/github" alt="">Ver repositorio</a></span>
     </div>
   </header>
 
@@ -30,37 +32,133 @@
 
       <section class="pila" aria-labelledby="demo-titulo">
         <h2 id="demo-titulo">Pruébalo</h2>
-        <p>Edita el CSS de la izquierda y mira el resultado. Cambia <code>justify-content</code> a <code>space-between</code> o <code>flex-direction</code> a <code>column</code>.</p>
+        <p>Usa los selectores para cambiar las propiedades y mira cómo reacciona el resultado. También puedes editar el CSS a mano. El segundo elemento es más alto a propósito, para que se note la alineación.</p>
+
+        <div class="controles">
+          <label>flex-direction
+            <select id="dir">
+              <option>row</option>
+              <option>row-reverse</option>
+              <option>column</option>
+              <option>column-reverse</option>
+            </select>
+          </label>
+          <label>justify-content
+            <select id="just">
+              <option>flex-start</option>
+              <option selected>center</option>
+              <option>flex-end</option>
+              <option>space-between</option>
+              <option>space-around</option>
+              <option>space-evenly</option>
+            </select>
+          </label>
+          <label>align-items
+            <select id="alin">
+              <option>stretch</option>
+              <option>flex-start</option>
+              <option selected>center</option>
+              <option>flex-end</option>
+              <option>baseline</option>
+            </select>
+          </label>
+          <label>flex-wrap
+            <select id="wrap">
+              <option selected>nowrap</option>
+              <option>wrap</option>
+            </select>
+          </label>
+        </div>
 
         <div class="demo">
-          <textarea id="css" spellcheck="false" aria-label="CSS editable">.contenedor {
-  display: flex;
-  gap: 0.5rem;
-  justify-content: center;
-  align-items: center;
-  block-size: 8rem;
-  border: 2px dashed teal;
-}</textarea>
+          <textarea id="css" spellcheck="false" aria-label="CSS editable"></textarea>
           <iframe id="resultado" title="Resultado de la demo"></iframe>
         </div>
       </section>
 
       <section class="pila">
         <h2>Cómo funciona</h2>
-        <p>Al poner <code>display: flex</code> en un contenedor, sus hijos directos pasan a ser <em>flex items</em> y se colocan en una fila.</p>
-        <p><code>justify-content</code> reparte los elementos a lo largo del <strong>eje principal</strong> (la fila). <code>align-items</code> los alinea en el <strong>eje transversal</strong>. <code>gap</code> añade el espacio entre ellos sin márgenes.</p>
+        <p>Al poner <code>display: flex</code> en un contenedor, sus hijos directos pasan a ser <em>flex items</em> y se colocan en una fila. Todo lo demás se controla con propiedades del contenedor, que verás una por una.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Los dos ejes</h2>
+        <p>Flexbox trabaja con dos ejes, y entenderlos evita la mayor confusión del tema:</p>
+        <ul>
+          <li><strong>Eje principal:</strong> la dirección en que se colocan los elementos. Por defecto es horizontal.</li>
+          <li><strong>Eje transversal:</strong> el perpendicular al principal. Por defecto es vertical.</li>
+        </ul>
+        <p><code>justify-content</code> actúa sobre el eje principal y <code>align-items</code> sobre el transversal. Si cambias la dirección a columna, los ejes se intercambian: <code>justify-content</code> pasa a mover los elementos de arriba abajo.</p>
+      </section>
+
+      <section class="pila">
+        <h2><code>flex-direction</code>: la dirección del eje principal</h2>
+        <ul>
+          <li><code>row</code> (por defecto): en fila, de izquierda a derecha.</li>
+          <li><code>row-reverse</code>: en fila, invertida.</li>
+          <li><code>column</code>: en columna, de arriba hacia abajo.</li>
+          <li><code>column-reverse</code>: en columna, invertida.</li>
+        </ul>
+        <p>Las variantes <code>reverse</code> cambian el orden solo visualmente. El orden del HTML no cambia, y es el que siguen los lectores de pantalla y la tecla <kbd>Tab</kbd>, así que úsalas con cuidado.</p>
+      </section>
+
+      <section class="pila">
+        <h2><code>justify-content</code>: reparto en el eje principal</h2>
+        <ul>
+          <li><code>flex-start</code> (por defecto): al inicio.</li>
+          <li><code>center</code>: centrados.</li>
+          <li><code>flex-end</code>: al final.</li>
+          <li><code>space-between</code>: el primero al inicio, el último al final y el espacio sobrante repartido entre ellos.</li>
+          <li><code>space-around</code>: espacio igual a ambos lados de cada elemento, así que en los bordes queda la mitad.</li>
+          <li><code>space-evenly</code>: el mismo espacio entre todos los elementos y en los bordes.</li>
+        </ul>
+        <p>Solo se nota si sobra espacio: si los elementos ya llenan todo el eje, no hay nada que repartir.</p>
+      </section>
+
+      <section class="pila">
+        <h2><code>align-items</code>: alineación en el eje transversal</h2>
+        <ul>
+          <li><code>stretch</code> (por defecto): los elementos se estiran para ocupar todo el alto del contenedor.</li>
+          <li><code>flex-start</code>: pegados al inicio del eje transversal.</li>
+          <li><code>center</code>: centrados.</li>
+          <li><code>flex-end</code>: pegados al final.</li>
+          <li><code>baseline</code>: alineados por la línea base de su texto, útil cuando tienen tamaños de letra distintos.</li>
+        </ul>
+        <p>Para que <code>align-items</code> se note, el contenedor necesita más alto que sus elementos, como el <code>min-block-size</code> de la demo.</p>
+        <p>Si solo un elemento debe alinearse distinto, usa <code>align-self</code> en él: <code>.ultimo { align-self: flex-end; }</code>.</p>
+      </section>
+
+      <section class="pila">
+        <h2><code>flex-wrap</code>: ¿una línea o varias?</h2>
+        <p>Por defecto (<code>nowrap</code>) todos los elementos intentan quedarse en una sola línea y se encogen si hace falta. Con <code>flex-wrap: wrap</code> los que no caben pasan a la línea siguiente. Cuando hay varias líneas, <code>align-content</code> reparte las líneas en el eje transversal, igual que <code>justify-content</code> reparte los elementos.</p>
+      </section>
+
+      <section class="pila">
+        <h2><code>gap</code>: el espacio entre elementos</h2>
+        <p><code>gap</code> añade espacio entre los elementos sin usar márgenes, y no deja espacio sobrante en los bordes. Acepta dos valores: <code>gap: 1rem 2rem</code> es filas y columnas. Lo verás con más detalle en <a href="flexbox-patrones.html">patrones y gap</a>.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Resumen rápido</h2>
+        <ul>
+          <li><code>flex-direction</code>: decide hacia dónde corre el eje principal.</li>
+          <li><code>justify-content</code>: reparte los elementos a lo largo del eje principal.</li>
+          <li><code>align-items</code>: los alinea en el eje transversal.</li>
+          <li><code>flex-wrap</code>: permite saltar de línea.</li>
+          <li><code>gap</code>: separa los elementos.</li>
+        </ul>
       </section>
 
       <section class="pila">
         <h2>Ojo con esto</h2>
         <div class="aviso">
-          <p>Flexbox solo afecta a los hijos directos del contenedor. Si el elemento que quieres alinear está dentro de otro, el <code>display: flex</code> debe ir en su padre.</p>
+          <p>Flexbox solo afecta a los hijos directos del contenedor. Si el elemento que quieres alinear está dentro de otro, el <code>display: flex</code> debe ir en su padre. Y si <code>justify-content</code> o <code>align-items</code> "no hacen nada", casi siempre es porque no sobra espacio en ese eje.</p>
         </div>
       </section>
 
       <section class="pila">
         <h2>Cuándo usarlo</h2>
-        <p>Úsalo para barras de navegación, filas de botones y tarjetas alineadas. Si necesitas controlar filas y columnas a la vez, mira CSS Grid.</p>
+        <p>Úsalo para barras de navegación, filas de botones y tarjetas alineadas. Para centrar un elemento en los dos ejes, mira <a href="centrar-elementos.html">centrar elementos</a>. Si necesitas controlar filas y columnas a la vez, mira <a href="grid.html">CSS Grid</a>.</p>
       </section>
 
       <nav class="navegacion" aria-label="Navegación entre temas">
@@ -79,11 +177,41 @@
   <script>
     const css = document.getElementById('css');
     const marco = document.getElementById('resultado');
+    const dir = document.getElementById('dir');
+    const just = document.getElementById('just');
+    const alin = document.getElementById('alin');
+    const wrap = document.getElementById('wrap');
     const base = 'body{margin:1rem;font-family:system-ui}.contenedor>*{background:lightseagreen;color:#fff;padding:1rem;border-radius:.25rem}';
+
+    // Genera el CSS a partir de los selectores
+    const generar = () => `.contenedor {
+  display: flex;
+  flex-direction: ${dir.value};
+  flex-wrap: ${wrap.value};
+  justify-content: ${just.value};
+  align-items: ${alin.value};
+  gap: 0.5rem;
+  min-block-size: 10rem;
+  border: 2px dashed teal;
+}`;
+
     const pintar = () => {
-      marco.srcdoc = `<style>${base}${css.value}</style><div class="contenedor"><div>1</div><div>2</div><div>3</div></div>`;
+      marco.srcdoc = `<style>${base}${css.value}</style>
+        <div class="contenedor">
+          <div>1</div>
+          <div style="font-size:1.5rem">2</div>
+          <div>3</div>
+        </div>`;
     };
+
+    // Los selectores reescriben el CSS; el CSS editado a mano sigue funcionando
+    [dir, just, alin, wrap].forEach((sel) => sel.addEventListener('change', () => {
+      css.value = generar();
+      pintar();
+    }));
     css.addEventListener('input', pintar);
+
+    css.value = generar();
     pintar();
   </script>
 </body>

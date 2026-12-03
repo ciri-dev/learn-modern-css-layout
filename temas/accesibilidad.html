@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accesibilidad en CSS | Learn Modern CSS Layout</title>
+  <meta name="description" content="Accesibilidad básica en CSS: foco visible con :focus-visible, contraste de color, texto que escala, ocultar contenido solo visualmente y forced-colors.">
+  <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Learn Modern CSS Layout</a>
+      <span class="insignia"><a class="enlace-github" href="https://github.com/ciri-dev/learn-modern-css-layout" target="_blank" rel="noreferrer" aria-label="Ver el repositorio de Learn Modern CSS Layout en GitHub"><img src="https://cdn.simpleicons.org/github" alt="">Ver repositorio</a></span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Extras</a> › Accesibilidad en CSS
+      </nav>
+
+      <p><span class="insignia"><img src="../assets/baseline.svg" alt=""> Baseline: ampliamente disponible</span></p>
+
+      <h1>Accesibilidad en CSS</h1>
+      <p class="resumen">Un buen CSS no solo se ve bien: se puede usar con teclado, con zoom, con poca visión y con lectores de pantalla. Pocas reglas marcan la diferencia.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>Haz clic en el área de resultado y pulsa la tecla <kbd>Tab</kbd> para moverte entre los enlaces y el botón: el anillo de foco te dice dónde estás. Luego borra la regla de <code>:focus-visible</code> y repite, y verás lo difícil que es navegar sin él. Compara también los dos párrafos de abajo, con distinto contraste.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">:focus-visible {
+  outline: 3px solid lightseagreen;
+  outline-offset: 3px;
+}
+
+.pobre {
+  color: #aaa;
+}
+
+.bueno {
+  color: #333;
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Foco visible</h2>
+        <p>Quien navega con teclado necesita ver qué elemento tiene el foco. <code>:focus-visible</code> muestra el anillo cuando es útil, es decir, al usar teclado, y lo oculta al hacer clic con el ratón en un botón. Es mejor que <code>:focus</code>, que lo muestra siempre.</p>
+        <p>Nunca escribas <code>outline: none</code> sin dar una alternativa visible. Es de los fallos de accesibilidad más comunes. Este sitio define su anillo de foco en <code>styles.css</code> con una sola regla.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Contraste de color</h2>
+        <p>Las pautas WCAG, en nivel AA, piden una relación de contraste de al menos <strong>4,5 a 1</strong> para el texto normal y <strong>3 a 1</strong> para el texto grande y para los componentes de interfaz, como bordes de campos y botones. Los grises claros sobre blanco, como el de <code>.pobre</code> en la demo, suelen quedarse cortos.</p>
+        <p>Las herramientas de desarrollo del navegador muestran la relación de contraste de cada texto. Y no transmitas información solo con el color: añade un icono, un texto o un subrayado.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Texto que escala</h2>
+        <p>Usa <code>rem</code> para los tamaños de letra, para que respeten la configuración del usuario, y comprueba que la página sigue siendo usable con zoom al 200%. Lo viste en <a href="unidades-modernas.html">unidades modernas</a> y en <a href="tipografia-fluida.html">tipografía fluida</a>.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ocultar solo visualmente</h2>
+        <p><code>display: none</code> quita el elemento también para los lectores de pantalla. Para texto que solo debe leerse en voz alta, como el nombre de un botón que solo tiene un icono, se usa una clase como esta:</p>
+        <pre style="overflow-x: auto"><code>.solo-lectores {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}</code></pre>
+        <p>El elemento sigue en la página para la tecnología de apoyo, pero no se ve ni ocupa espacio.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Modo de alto contraste</h2>
+        <p>En Windows, algunas personas activan un modo que reemplaza tus colores por los del sistema. Se detecta con <code>@media (forced-colors: active)</code>. En ese modo, un borde hecho solo con <code>box-shadow</code> o un fondo desaparecen, así que usa bordes y contornos reales. Si necesitas ajustar, usa colores del sistema como <code>CanvasText</code> o <code>ButtonText</code>.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Áreas táctiles y movimiento</h2>
+        <p>Botones y enlaces deben ser lo bastante grandes para tocarlos con el dedo: WCAG 2.2 pide al menos 24 por 24 píxeles, y de unos 44px es una referencia cómoda. Y respeta el movimiento reducido, como vimos en <a href="preferencias-del-usuario.html">preferencias del usuario</a>.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>El CSS no sustituye al HTML semántico. Un <code>&lt;div&gt;</code> con aspecto de botón no se enfoca con teclado ni se anuncia como botón: usa <code>&lt;button&gt;</code>. Y cuidado con las propiedades que cambian lo que ve la tecnología de apoyo: <code>display: none</code> y <code>visibility: hidden</code> ocultan el elemento, y el texto añadido con <code>content</code> en <code>::before</code> puede leerse en voz alta.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo aplicarla</h2>
+        <p>Siempre, desde el principio. Un chequeo rápido para cada página: recórrela solo con <kbd>Tab</kbd>, amplía al 200% y revisa el contraste con las herramientas del navegador. Con eso detectas la mayoría de los problemas.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="view-transitions.html">← View transitions y scroll</a>
+        <a class="boton" href="frameworks.html">Frameworks CSS →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Web/CSS/:focus-visible" target="_blank" rel="noreferrer">Para profundizar: :focus-visible en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Learn Modern CSS Layout &#9679; <a href="../index.html#toc">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font:1.1rem/1.5 system-ui}a,button{margin-inline-end:.5rem}';
+    const pintar = () => {
+      marco.srcdoc = `<meta name="viewport" content="width=device-width, initial-scale=1"><style>${base}${css.value}</style>
+        <p><a href="#">Enlace uno</a> <button>Botón</button> <a href="#">Enlace dos</a></p>
+        <p class="pobre">Texto con poco contraste</p>
+        <p class="bueno">Texto con buen contraste</p>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>

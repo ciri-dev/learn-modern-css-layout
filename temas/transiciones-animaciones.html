@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transiciones y animaciones | Learn Modern CSS Layout</title>
+  <meta name="description" content="Transiciones y animaciones en CSS: transition, @keyframes, qué propiedades animar para buen rendimiento y @starting-style para animar entradas.">
+  <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Learn Modern CSS Layout</a>
+      <span class="insignia"><a class="enlace-github" href="https://github.com/ciri-dev/learn-modern-css-layout" target="_blank" rel="noreferrer" aria-label="Ver el repositorio de Learn Modern CSS Layout en GitHub"><img src="https://cdn.simpleicons.org/github" alt="">Ver repositorio</a></span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Extras</a> › Transiciones y animaciones
+      </nav>
+
+      <p><span class="insignia"><img src="../assets/baseline.svg" alt=""> Baseline: @starting-style desde 2024</span></p>
+
+      <h1>Transiciones y animaciones</h1>
+      <p class="resumen">Las transiciones suavizan el paso entre dos estados. Las animaciones recorren varios pasos que tú defines. Con ambas, la interfaz se siente viva sin escribir JavaScript.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>Pasa el cursor sobre la primera caja: se desplaza y cambia de color con una transición. La segunda "late" con una animación, siempre que tu sistema no pida reducir el movimiento. Cambia las duraciones o prueba <code>ease-in-out</code> y <code>linear</code>.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">.caja {
+  inline-size: 6rem;
+  padding: 1rem;
+  background: lightseagreen;
+  color: white;
+  border-radius: 0.25rem;
+  transition: translate 0.3s ease, background-color 0.3s ease;
+}
+
+.caja:hover {
+  translate: 4rem 0;
+  background: teal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .latido {
+    animation: latido 1s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes latido {
+  to { scale: 1.2; }
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Transiciones</h2>
+        <p>Una transición dice "cuando esta propiedad cambie, hazlo gradualmente". Se escribe en el estado base, y se dispara cuando cambia el estado, como con <code>:hover</code> o <code>:focus-visible</code>:</p>
+        <p><code>transition: background-color 0.3s ease 0s;</code></p>
+        <p>Los cuatro valores son la propiedad, la duración, la curva de aceleración (<code>ease</code>, <code>linear</code>, <code>ease-in-out</code>...) y el retraso. Evita <code>transition: all</code>: anima también cosas que no pensabas y cuesta más. Nombra solo las propiedades que quieres.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Animaciones con <code>@keyframes</code></h2>
+        <p>Una animación no necesita un cambio de estado: define sus pasos en <code>@keyframes</code> y la aplicas con <code>animation</code>:</p>
+        <pre style="overflow-x: auto"><code>@keyframes latido {
+  to { scale: 1.2; }
+}
+
+.latido {
+  animation: latido 1s ease-in-out infinite alternate;
+}</code></pre>
+        <p>Además del nombre y la duración, controlas cuántas veces se repite (<code>infinite</code>), si va y vuelve (<code>alternate</code>) y qué estilos conserva al terminar (<code>animation-fill-mode: forwards</code>).</p>
+      </section>
+
+      <section class="pila">
+        <h2>Qué conviene animar</h2>
+        <p>Los cambios en <code>transform</code> (<code>translate</code>, <code>scale</code>, <code>rotate</code>) y en <code>opacity</code> son baratos: el navegador los resuelve sin recalcular el layout, y se ven fluidos. Animar <code>width</code>, <code>height</code>, <code>top</code> o <code>left</code> obliga a recalcular la página en cada fotograma y puede dar tirones.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Animar entradas con <code>@starting-style</code></h2>
+        <p>Una transición necesita un estado de partida, y un elemento recién añadido a la página no lo tiene. <code>@starting-style</code> lo define:</p>
+        <pre style="overflow-x: auto"><code>.mensaje {
+  opacity: 1;
+  transition: opacity 0.3s;
+
+  @starting-style {
+    opacity: 0;
+  }
+}</code></pre>
+        <p>Combinada con <code>transition-behavior: allow-discrete</code>, permite también animar propiedades que cambian de golpe, como <code>display</code>, para mostrar y ocultar elementos con suavidad. Es una función reciente: revisa Baseline antes de depender de ella.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>Respeta a quienes pidieron menos movimiento: envuelve las animaciones en <code>@media (prefers-reduced-motion: no-preference)</code>, como en la demo y en <a href="preferencias-del-usuario.html">preferencias del usuario</a>. Y mantén las duraciones cortas: en interfaces, entre 150 y 300 milisegundos suele sentirse bien. Más lento, y la página parece lenta.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usarlas</h2>
+        <p>Usa transiciones para respuestas a la interacción: botones, enlaces, menús. Reserva las animaciones para cosas que se mueven por sí solas, como cargadores y avisos. En ambos casos, que ayuden a entender qué cambió, no que decoren.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="metodologias.html">← Metodologías</a>
+        <a class="boton" href="view-transitions.html">View transitions y scroll →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Web/CSS/CSS_transitions/Using_CSS_transitions" target="_blank" rel="noreferrer">Para profundizar: Usar transiciones CSS en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Learn Modern CSS Layout &#9679; <a href="../index.html#toc">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font:1rem system-ui}.caja{margin-block-end:1rem}';
+    const pintar = () => {
+      marco.srcdoc = `<meta name="viewport" content="width=device-width, initial-scale=1"><style>${base}${css.value}</style>
+        <div class="caja">Hover</div>
+        <div class="caja latido">Latido</div>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>
