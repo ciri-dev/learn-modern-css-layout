@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tipografía fluida con clamp() | Learn Modern CSS Layout</title>
+  <meta name="description" content="Tipografía fluida en CSS con clamp(): tamaños de texto que escalan con la pantalla sin media queries, y cómo mantenerlos accesibles.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Learn Modern CSS Layout</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Responsive</a> › Tipografía fluida
+      </nav>
+
+      <p><span class="insignia"><img src="../assets/baseline.svg" alt=""> Baseline: ampliamente disponible</span></p>
+
+      <h1>Tipografía fluida con clamp()</h1>
+      <p class="resumen">Un solo valor de <code>font-size</code> que crece suavemente con el ancho de la pantalla, sin saltos ni media queries.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>El título crece con el ancho del resultado, pero nunca baja de <code>1.5rem</code> ni sube de <code>3rem</code>. Cambia <code>4vw</code> por <code>12vw</code> y verás cómo toca el máximo; o por <code>0vw</code> y se queda en el mínimo.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">h1 {
+  font-size: clamp(1.5rem, 1rem + 4vw, 3rem);
+}
+
+p {
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2><code>clamp()</code>: mínimo, ideal y máximo</h2>
+        <p><code>clamp(mínimo, ideal, máximo)</code> devuelve el valor ideal, pero sin salirse del rango. En <code>clamp(1.5rem, 1rem + 4vw, 3rem)</code>:</p>
+        <ul>
+          <li><code>1.5rem</code>: el tamaño más pequeño que tendrá el texto.</li>
+          <li><code>1rem + 4vw</code>: el valor que se calcula según el ancho de la ventana.</li>
+          <li><code>3rem</code>: el tamaño más grande.</li>
+        </ul>
+        <p>Es lo que usa este sitio. En <code>styles.css</code>, <code>--paso-4</code> es <code>clamp(2rem, 1.5rem + 2.4vw, 3.25rem)</code>, y todos los <code>h1</code> lo usan.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Por qué mezclar <code>rem</code> y <code>vw</code></h2>
+        <p>Un tamaño solo en <code>vw</code> no responde al zoom ni al tamaño de letra que el usuario eligió, y puede resultar ilegible. Al sumarle una parte en <code>rem</code>, el texto sigue creciendo cuando la persona amplía la página. Por eso la parte ideal casi siempre lleva las dos unidades.</p>
+        <p>Como regla práctica, procura que el máximo no sea mucho mayor que 2,5 veces el mínimo, para que el texto se pueda ampliar al 200% sin problemas.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Cómo elegir los valores</h2>
+        <p>Decide el tamaño que quieres en una pantalla pequeña y en una grande, y la fórmula del medio es la recta que las une. Calcularla a mano es tedioso, así que hay calculadoras como <a href="https://utopia.fyi" target="_blank" rel="noreferrer">Utopia</a> que generan escalas completas de tipografía y espaciado.</p>
+        <p>También puedes guardar la escala como <a href="variables-css.html">variables CSS</a> (<code>--paso-0</code>, <code>--paso-2</code>...) y reutilizarla.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Más allá del texto</h2>
+        <p><code>clamp()</code> sirve para cualquier medida: <code>padding</code>, <code>gap</code> o anchos. Este sitio lo usa en <code>--espacio</code>, para que los márgenes crezcan con la pantalla. Funciona también con <code>min()</code> y <code>max()</code>, como en <code>inline-size: min(100% - 2rem, 62rem)</code>.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>No uses <code>vw</code> solo para el tamaño de letra. Y en el texto del cuerpo, mantén el rango pequeño: la variación suave es agradable en títulos, pero un párrafo que cambia mucho de tamaño se siente inestable. Ajusta también el <code>line-height</code>: un valor sin unidades, como <code>1.5</code>, se adapta al tamaño actual.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usarla</h2>
+        <p>Úsala en títulos, espaciados y tamaños de componentes que deban adaptarse al ancho. Para cambios de estructura, como pasar de una a dos columnas, siguen siendo mejores las <a href="media-queries.html">media queries</a>.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="media-queries.html">← Media queries</a>
+        <a class="boton" href="container-queries.html">Container queries →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Web/CSS/clamp" target="_blank" rel="noreferrer">Para profundizar: clamp() en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Learn Modern CSS Layout &#9679; <a href="../index.html#toc">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font-family:system-ui;line-height:1.5}h1{margin:0 0 .5rem;line-height:1.1}';
+    const pintar = () => {
+      marco.srcdoc = `<meta name="viewport" content="width=device-width, initial-scale=1"><style>${base}${css.value}</style>
+        <h1>Título fluido</h1>
+        <p>Este párrafo también se adapta, pero con un rango mucho menor.</p>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>

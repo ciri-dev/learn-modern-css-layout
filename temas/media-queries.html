@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media queries | Learn Modern CSS Layout</title>
+  <meta name="description" content="Media queries en CSS con la sintaxis de rango (width >= 48rem), operadores y características como hover, orientation y print.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Learn Modern CSS Layout</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Responsive</a> › Media queries
+      </nav>
+
+      <p><span class="insignia"><img src="../assets/baseline.svg" alt=""> Baseline: sintaxis de rango desde 2023</span></p>
+
+      <h1>Media queries</h1>
+      <p class="resumen">Aplican estilos solo cuando se cumple una condición del dispositivo, como el ancho de la pantalla. Hoy se escriben con una sintaxis mucho más legible.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>El color de la caja cambia según el ancho del resultado. Si no ves el cambio, sube o baja los valores: en la demo cuenta el ancho del resultado, no el de tu pantalla. Prueba con <code>width >= 30rem</code> o con un rango como <code>20rem &lt;= width &lt; 40rem</code>.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">.caja {
+  background: crimson;
+}
+
+@media (width >= 20rem) {
+  .caja {
+    background: orange;
+  }
+}
+
+@media (width >= 40rem) {
+  .caja {
+    background: lightseagreen;
+  }
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>La sintaxis de rango</h2>
+        <p>Antes se escribía <code>@media (min-width: 48rem)</code>. Ahora puedes usar operadores de comparación, como en matemáticas:</p>
+        <ul>
+          <li><code>@media (width >= 48rem)</code>: 48rem o más (el equivalente a <code>min-width</code>).</li>
+          <li><code>@media (width &lt; 48rem)</code>: menos de 48rem (reemplaza a <code>max-width</code> sin el confuso "menos un píxel").</li>
+          <li><code>@media (40rem &lt;= width &lt; 64rem)</code>: un rango entre dos valores.</li>
+        </ul>
+        <p>La sintaxis antigua con <code>min-width</code> y <code>max-width</code> sigue funcionando y la verás en muchos proyectos.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Combinar condiciones</h2>
+        <p>Usa <code>and</code> para exigir varias, una coma para aceptar cualquiera (equivale a "o") y <code>not</code> para negar:</p>
+        <p><code>@media (width >= 48rem) and (orientation: landscape) { ... }</code></p>
+      </section>
+
+      <section class="pila">
+        <h2>Más allá del ancho</h2>
+        <ul>
+          <li><code>(orientation: landscape)</code>: pantalla apaisada.</li>
+          <li><code>(hover: hover)</code> y <code>(pointer: fine)</code>: el dispositivo tiene un puntero preciso, como un ratón. Úsalos para estilos <code>:hover</code> que no deberían aparecer en pantallas táctiles.</li>
+          <li><code>(prefers-color-scheme: dark)</code> y <code>(prefers-reduced-motion: reduce)</code>: preferencias del usuario, que verás en <a href="preferencias-del-usuario.html">su propio tema</a>.</li>
+          <li><code>print</code>: estilos para imprimir, como <code>@media print { nav { display: none; } }</code>.</li>
+        </ul>
+      </section>
+
+      <section class="pila">
+        <h2>Dónde ponerlas</h2>
+        <p>Puedes agruparlas al final del archivo o anidarlas dentro de la regla a la que modifican, con <a href="nesting.html">nesting nativo</a>:</p>
+        <pre style="overflow-x: auto"><code>.caja {
+  background: crimson;
+
+  @media (width >= 40rem) {
+    background: lightseagreen;
+  }
+}</code></pre>
+        <p>Así el estilo base y sus variaciones quedan juntos.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>Con el enfoque <a href="mobile-first.html">mobile first</a>, ordena las media queries de menor a mayor: si dos se cumplen a la vez, gana la que aparece después. Usa <code>rem</code> en vez de <code>px</code> para que los puntos de quiebre respeten el tamaño de letra del usuario. Y recuerda que una media query mira la <em>pantalla</em>, no el espacio que tiene un componente.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usarlas</h2>
+        <p>Úsalas para cambios que afectan a toda la página, como la estructura general, la navegación o los tamaños de texto. Para que un componente reaccione al espacio de su contenedor, usa <a href="container-queries.html">container queries</a>.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="mobile-first.html">← Mobile first</a>
+        <a class="boton" href="tipografia-fluida.html">Tipografía fluida →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Web/CSS/@media" target="_blank" rel="noreferrer">Para profundizar: @media en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Learn Modern CSS Layout &#9679; <a href="../index.html#toc">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font:1.1rem system-ui}.caja{color:white;padding:1.5rem;text-align:center}';
+    const pintar = () => {
+      marco.srcdoc = `<meta name="viewport" content="width=device-width, initial-scale=1"><style>${base}${css.value}</style>
+        <div class="caja">El color depende del ancho</div>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>

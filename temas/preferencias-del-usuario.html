@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preferencias del usuario | Learn Modern CSS Layout</title>
+  <meta name="description" content="Respeta las preferencias del usuario en CSS: modo oscuro con color-scheme y light-dark(), movimiento reducido con prefers-reduced-motion y contraste.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Learn Modern CSS Layout</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Responsive</a> › Preferencias del usuario
+      </nav>
+
+      <p><span class="insignia"><img src="../assets/baseline.svg" alt=""> Baseline: light-dark() desde 2024</span></p>
+
+      <h1>Preferencias del usuario</h1>
+      <p class="resumen">Cada persona configura su sistema: tema claro u oscuro, menos movimiento, más contraste. CSS puede leer esas preferencias y respetarlas.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>Cambia <code>color-scheme: light</code> por <code>dark</code> y los colores se invierten, sin tocar los valores. El punto se mueve solo si tu sistema no pide reducir el movimiento; si tienes activada esa opción, lo verás quieto.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">:root {
+  color-scheme: light; /* prueba con dark */
+  --fondo: light-dark(#ffffff, #1b1519);
+  --texto: light-dark(#2a1f25, #f3e9ed);
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+.punto {
+  inline-size: 1.5rem;
+  aspect-ratio: 1;
+  background: lightseagreen;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .punto {
+    animation: mover 1s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes mover {
+  to { translate: 8rem 0; }
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Tema claro y oscuro</h2>
+        <p>Tres piezas trabajan juntas:</p>
+        <ul>
+          <li><code>color-scheme: light dark</code> en <code>:root</code> avisa al navegador de que tu página admite los dos temas. Así los controles de formulario, las barras de scroll y los colores por defecto se adaptan solos.</li>
+          <li><code>light-dark(claro, oscuro)</code> elige entre dos valores de color según el tema activo. Es lo que usa este sitio en todas sus variables.</li>
+          <li><code>@media (prefers-color-scheme: dark)</code> es la alternativa clásica: redefines las variables dentro de la media query. Sirve cuando necesitas cambiar algo más que colores.</li>
+        </ul>
+        <p>Si ofreces un botón para elegir el tema manualmente, basta con fijar <code>color-scheme: light</code> o <code>dark</code> en <code>:root</code> (por ejemplo, según un atributo <code>data-tema</code>), y <code>light-dark()</code> responde sin más cambios.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Movimiento reducido</h2>
+        <p>Para algunas personas las animaciones grandes, los parallax o el movimiento constante provocan mareo o dificultan la concentración. El sistema operativo tiene un ajuste para reducirlo, y CSS lo lee con <code>prefers-reduced-motion</code>. Hay dos formas de escribirlo:</p>
+        <ul>
+          <li><strong>Animar solo si no hay preferencia:</strong> pones la animación dentro de <code>@media (prefers-reduced-motion: no-preference)</code>, como en la demo. Es más seguro: sin soporte o sin preferencia clara, no hay movimiento.</li>
+          <li><strong>Quitarla si piden reducir:</strong> <code>@media (prefers-reduced-motion: reduce) { * { animation: none; transition: none; } }</code>.</li>
+        </ul>
+      </section>
+
+      <section class="pila">
+        <h2>Contraste y otras</h2>
+        <p><code>@media (prefers-contrast: more)</code> detecta que la persona pidió más contraste: puedes engrosar bordes o usar colores más oscuros. Hay otras, como <code>forced-colors</code> para el modo de alto contraste de Windows, que verás en <a href="accesibilidad-css.html">accesibilidad en CSS</a>.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>"Movimiento reducido" no significa "ninguna animación". Los cambios sutiles, como un fundido de opacidad, suelen estar bien; lo que hay que evitar son los desplazamientos grandes, los giros y los efectos de zoom. Prueba tus ajustes sin cambiar el sistema operativo: las herramientas de desarrollo de los navegadores permiten emular estas preferencias en el panel de renderizado.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usarlas</h2>
+        <p>Siempre que la página tenga colores propios o animaciones. Respetar estas preferencias cuesta pocas líneas, y mejora la experiencia de personas con distintas necesidades, no solo de quienes las configuran por gusto. Ya tienes las <a href="media-queries.html">media queries</a>, y el tema siguiente sobre <a href="variables-css.html">variables CSS</a> te da la base para organizar los colores de cada tema.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="container-queries.html">← Container queries</a>
+        <a class="boton" href="variables-css.html">Variables CSS →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Web/CSS/@media/prefers-color-scheme" target="_blank" rel="noreferrer">Para profundizar: prefers-color-scheme en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Learn Modern CSS Layout &#9679; <a href="../index.html#toc">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font:1.1rem system-ui}';
+    const pintar = () => {
+      marco.srcdoc = `<meta name="viewport" content="width=device-width, initial-scale=1"><style>${base}${css.value}</style>
+        <p>Texto de ejemplo</p>
+        <div class="punto"></div>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>

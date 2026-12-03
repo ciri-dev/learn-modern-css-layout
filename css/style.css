@@ -148,6 +148,8 @@
     border-radius: 99rem;
     background: var(--superficie);
     color: var(--texto-suave);
+
+    & img { vertical-align: middle; }
   }
 
   .migas {

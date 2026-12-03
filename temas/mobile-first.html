@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobile first y viewport | Learn Modern CSS Layout</title>
+  <meta name="description" content="Qué es el diseño mobile first, por qué empezar por la pantalla pequeña, cómo funciona la etiqueta meta viewport y cómo ampliar con min-width.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Learn Modern CSS Layout</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Responsive</a> › Mobile first
+      </nav>
+
+      <p><span class="insignia"><img src="../assets/baseline.svg" alt=""> Baseline: ampliamente disponible</span></p>
+
+      <h1>Mobile first y viewport</h1>
+      <p class="resumen">Empieza diseñando para la pantalla más pequeña y ve añadiendo mejoras cuando haya más espacio. Es más simple que hacerlo al revés.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>Los estilos base son los de móvil: una columna. La media query añade dos columnas cuando hay espacio. En la demo, el ancho que cuenta es el del resultado, no el de tu pantalla. Baja el <code>25rem</code> a <code>15rem</code> y verás el cambio.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">.tarjetas {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 25rem) {
+  .tarjetas {
+    grid-template-columns: 1fr 1fr;
+  }
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Qué significa</h2>
+        <p>Escribes primero el CSS sin ninguna media query, que es lo que verá un móvil. El flujo normal ya es una sola columna, así que casi no hay nada que arreglar. Luego, para pantallas más grandes, añades reglas dentro de <code>@media (min-width: ...)</code> que mejoran el diseño.</p>
+        <p>Es "de abajo hacia arriba": cada media query agrega, en lugar de deshacer lo anterior.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Por qué empezar por lo pequeño</h2>
+        <ul>
+          <li><strong>Menos CSS que deshacer:</strong> el diseño de escritorio suele ser más complejo, y quitarlo para móvil genera reglas que se pisan.</li>
+          <li><strong>Contenido primero:</strong> en una pantalla pequeña tienes que decidir qué es importante.</li>
+          <li><strong>Rendimiento:</strong> los móviles cargan solo lo básico, y los estilos extra se aplican cuando hacen falta.</li>
+        </ul>
+      </section>
+
+      <section class="pila">
+        <h2>La etiqueta viewport</h2>
+        <p>Sin esta línea en el <code>&lt;head&gt;</code>, los móviles dibujan la página como si fuera de escritorio (unos 980px de ancho) y la reducen para que quepa:</p>
+        <p><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></p>
+        <p><code>width=device-width</code> hace que el ancho de la página sea el de la pantalla real, y <code>initial-scale=1</code> evita el zoom inicial. Sin ella, tus media queries no se comportan como esperas en un móvil. Todas las páginas de este sitio la incluyen.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Puntos de quiebre según el contenido</h2>
+        <p>No necesitas puntos de quiebre para "teléfono", "tableta" y "escritorio": hay demasiados dispositivos. Redimensiona la ventana y añade una media query justo donde el diseño empiece a verse mal. Usa unidades relativas como <code>rem</code> para que respeten el tamaño de letra del usuario.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>No bloquees el zoom con <code>user-scalable=no</code> ni <code>maximum-scale=1</code> en la etiqueta viewport: impide que personas con baja visión amplíen la página. Y en pantallas táctiles, deja áreas de toque amplias, de unos 44px o más, para botones y enlaces.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usarlo</h2>
+        <p>Casi siempre. Hoy la mayoría del tráfico web llega desde móviles, y partir de ahí hace que el sitio funcione en todas partes. Muchos layouts modernos con <a href="grid-avanzado.html">grid y <code>auto-fit</code></a> o <a href="flexbox-patrones.html">flexbox con <code>flex-wrap</code></a> ya se adaptan solos, sin media queries.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="aspect-ratio.html">← aspect-ratio</a>
+        <a class="boton" href="media-queries.html">Media queries →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Web/CSS/CSS_media_queries/Using_media_queries" target="_blank" rel="noreferrer">Para profundizar: Usar media queries en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Learn Modern CSS Layout &#9679; <a href="../index.html#toc">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font:1.1rem system-ui}.tarjetas>*{background:lightseagreen;color:white;padding:1rem}';
+    const pintar = () => {
+      marco.srcdoc = `<meta name="viewport" content="width=device-width, initial-scale=1"><style>${base}${css.value}</style>
+        <div class="tarjetas">
+          <div>Uno</div>
+          <div>Dos</div>
+          <div>Tres</div>
+          <div>Cuatro</div>
+        </div>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>

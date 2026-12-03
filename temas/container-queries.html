@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Container queries | Learn Modern CSS Layout</title>
+  <meta name="description" content="Container queries en CSS: componentes que se adaptan al ancho de su contenedor y no al de la pantalla, con container-type, @container y unidades cqi.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Learn Modern CSS Layout</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Responsive</a> › Container queries
+      </nav>
+
+      <p><span class="insignia"><img src="../assets/baseline.svg" alt=""> Baseline: desde 2023</span></p>
+
+      <h1>Container queries</h1>
+      <p class="resumen">Una media query mira la pantalla. Una container query mira el espacio que tiene un componente, y eso lo hace reutilizable en cualquier lugar.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>La misma tarjeta aparece en dos contenedores, uno estrecho y otro ancho. La tarjeta se reorganiza según el espacio de su contenedor, no el de la ventana. Cambia <code>15rem</code> por <code>10rem</code> o <code>30rem</code> y mira cuál de las dos cambia.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">.contenedor {
+  container-type: inline-size;
+}
+
+.tarjeta {
+  display: grid;
+  gap: 0.5rem;
+}
+
+@container (width >= 15rem) {
+  .tarjeta {
+    grid-template-columns: 5rem 1fr;
+    align-items: center;
+  }
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>El problema que resuelven</h2>
+        <p>Una tarjeta puede aparecer en una columna ancha, en una barra lateral o en una rejilla de tres columnas. Con media queries solo sabe el ancho de la pantalla, que no dice nada sobre el espacio que tiene. Con container queries, el componente decide por sí mismo, y funciona igual donde lo pongas.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Cómo se usa</h2>
+        <p><strong>1. Declara el contenedor</strong> en el elemento padre:</p>
+        <p><code>.contenedor { container-type: inline-size; }</code></p>
+        <p>El valor <code>inline-size</code> hace que el navegador observe su ancho. Puedes darle nombre con <code>container-name: tarjeta</code>, o escribirlo todo junto: <code>container: tarjeta / inline-size</code>.</p>
+        <p><strong>2. Escribe la consulta</strong> para sus descendientes:</p>
+        <p><code>@container (width >= 30rem) { ... }</code></p>
+        <p>Con un nombre, apuntas a un contenedor concreto: <code>@container tarjeta (width >= 30rem)</code>. Usa la misma <a href="media-queries.html">sintaxis de rango</a> que las media queries.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Unidades de contenedor</h2>
+        <p>Dentro de un contenedor puedes medir en relación con él: <code>1cqi</code> es el 1% de su ancho. Combinadas con <code>clamp()</code> sirven para texto que se ajusta al componente, como <code>font-size: clamp(1rem, 4cqi, 2rem)</code>. Las viste en <a href="unidades-modernas.html">unidades modernas</a>.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>Un elemento no puede reaccionar a su propio contenedor: la regla de <code>@container</code> solo afecta a los <em>descendientes</em>, así que necesitas un elemento envolvente. Además, <code>inline-size</code> hace que el contenedor no tome su ancho de lo que tiene dentro. Si lo colocas en un contexto donde el ancho depende del contenido, puede colapsar, así que dale un ancho propio (por ejemplo, una columna de <a href="grid.html">grid</a> o <code>inline-size: 100%</code>).</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usarlas</h2>
+        <p>Úsalas en componentes reutilizables: tarjetas, widgets, formularios, listas de productos. Reserva las <a href="media-queries.html">media queries</a> para la estructura general de la página y para preferencias del usuario. También existen las consultas de estilo (<code>@container style(...)</code>), pero su soporte es más reciente y desigual, así que revisa Baseline antes de depender de ellas.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="tipografia-fluida.html">← Tipografía fluida</a>
+        <a class="boton" href="preferencias-del-usuario.html">Preferencias del usuario →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Web/CSS/CSS_containment/Container_queries" target="_blank" rel="noreferrer">Para profundizar: Container queries en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Learn Modern CSS Layout &#9679; <a href="../index.html#toc">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font:1rem system-ui}.estrecho{inline-size:12rem;margin-block-end:1rem}'
+      + '.foto{background:lightseagreen;color:white;padding:1rem;text-align:center}.tarjeta p{margin:0}'
+      + '.etiqueta{font-size:.8rem;color:#666;margin:0 0 .25rem}';
+    const tarjeta = '<div class="contenedor"><div class="tarjeta"><div class="foto">Foto</div><p>Texto de la tarjeta</p></div></div>';
+    const pintar = () => {
+      marco.srcdoc = `<meta name="viewport" content="width=device-width, initial-scale=1"><style>${base}${css.value}</style>
+        <p class="etiqueta">Contenedor estrecho (12rem)</p>
+        <div class="estrecho">${tarjeta}</div>
+        <p class="etiqueta">Contenedor ancho (todo el espacio)</p>
+        ${tarjeta}`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>
