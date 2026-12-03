@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Variables CSS y theming · Maqueta</title>
+  <meta name="description" content="Variables CSS (custom properties): cómo declararlas con --nombre, usarlas con var(), su alcance y herencia, y cómo crear temas con ellas.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Maqueta</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Organización</a> › Variables CSS
+      </nav>
+
+      <p><span class="insignia">Baseline: ampliamente disponible</span></p>
+
+      <h1>Variables CSS y theming</h1>
+      <p class="resumen">Guarda un valor una vez y úsalo en muchos lugares. Cambiarlo en un punto actualiza todo, y puedes sobrescribirlo en cualquier parte de la página.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>Los dos botones usan las mismas reglas. El segundo redefine <code>--color</code> en su propia clase y cambia solo él. Prueba a cambiar <code>--radio</code> en <code>:root</code>, o a añadir <code>--espacio</code> a la clase <code>.oscuro</code>.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">:root {
+  --color: lightseagreen;
+  --radio: 0.25rem;
+  --espacio: 1rem;
+}
+
+.boton {
+  background: var(--color);
+  border-radius: var(--radio);
+  padding: var(--espacio);
+  color: white;
+}
+
+.oscuro {
+  --color: teal;
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Declarar y usar</h2>
+        <p>Una variable es una propiedad cuyo nombre empieza con dos guiones. Se declara dentro de una regla y se lee con <code>var()</code>:</p>
+        <pre style="overflow-x: auto"><code>:root {
+  --acento: lightseagreen;
+}
+
+a {
+  color: var(--acento);
+}</code></pre>
+        <p><code>:root</code> es el elemento <code>html</code>, así que la variable queda disponible en toda la página. Distingue mayúsculas de minúsculas, y su valor puede ser un color, una medida, una lista o casi cualquier cosa.</p>
+        <p><code>var()</code> acepta un valor de respaldo por si la variable no existe: <code>var(--acento, teal)</code>.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Alcance y herencia</h2>
+        <p>Una variable se hereda como <code>color</code> o <code>font-family</code>: lo que declares en un elemento llega a todos sus descendientes. Por eso puedes redefinirla en un componente y cambiar solo esa zona, como hace el segundo botón de la demo:</p>
+        <pre style="overflow-x: auto"><code>.tarjeta-alerta {
+  --acento: crimson;
+}</code></pre>
+        <p>Todo lo que haya dentro de <code>.tarjeta-alerta</code> que use <code>var(--acento)</code> se pinta de rojo, sin escribir reglas nuevas para cada elemento.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Theming</h2>
+        <p>Dale nombre por función, no por valor: <code>--fondo</code> y <code>--texto</code> sobreviven a un cambio de paleta, mientras que <code>--rosa</code> mentiría el día que el color sea otro. Así defines un tema como un conjunto de variables:</p>
+        <pre style="overflow-x: auto"><code>:root {
+  --fondo: #ffffff;
+  --texto: #2a1f25;
+}
+
+[data-tema="oscuro"] {
+  --fondo: #1b1519;
+  --texto: #f3e9ed;
+}</code></pre>
+        <p>Combinadas con <code>light-dark()</code> y <code>color-scheme</code>, que viste en <a href="preferencias-del-usuario.html">preferencias del usuario</a>, tienes temas sin duplicar reglas. Este sitio funciona así: todos sus colores salen de las variables de <code>styles.css</code>.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Cálculos y JavaScript</h2>
+        <p>Una variable puede entrar en un cálculo: <code>padding: calc(var(--espacio) * 2)</code>. Y a diferencia de las variables de Sass, que se resuelven al compilar, las de CSS existen en el navegador, así que puedes cambiarlas con media queries, con <a href="container-queries.html">container queries</a> o con JavaScript:</p>
+        <p><code>elemento.style.setProperty('--acento', 'crimson')</code></p>
+      </section>
+
+      <section class="pila">
+        <h2>Variables registradas con <code>@property</code></h2>
+        <p>Por defecto, el navegador trata una variable como texto. Con <code>@property</code> puedes decirle de qué tipo es, por ejemplo un color o un número, darle un valor inicial y hasta animarla. Es un extra útil; antes de usarlo, revisa su soporte en Baseline.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>No puedes usar <code>var()</code> dentro de la condición de una <code>@media</code>: <code>@media (width >= var(--corte))</code> no funciona. Y si una variable no está definida ni tiene respaldo, la propiedad que la usa queda como si no existiera, lo que a veces es difícil de depurar. Revisa el panel de estilos del navegador, que muestra qué valor tomó cada variable.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usarlas</h2>
+        <p>Úsalas para colores, espaciados, tipografías y cualquier valor que se repita o que cambie según el contexto. Evita convertir en variable un valor que se usa una sola vez y no cambia: añadirías indirección sin ganar nada.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="preferencias-del-usuario.html">← Preferencias del usuario</a>
+        <a class="boton" href="nesting.html">Nesting nativo →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/es/docs/Web/CSS/Using_CSS_custom_properties">Para profundizar: Variables CSS en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Maqueta · <a href="../index.html">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font:1.1rem system-ui}.boton{border:0;font:inherit;margin:0 .5rem .5rem 0}';
+    const pintar = () => {
+      marco.srcdoc = `<meta name="viewport" content="width=device-width, initial-scale=1"><style>${base}${css.value}</style>
+        <button class="boton">Normal</button>
+        <button class="boton oscuro">Con otra variable</button>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>

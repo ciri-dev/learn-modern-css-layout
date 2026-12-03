@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nesting nativo · Maqueta</title>
+  <meta name="description" content="CSS nesting nativo: anida reglas dentro de otras con el selector &, incluye media queries y pseudoclases, sin necesidad de Sass.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Maqueta</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Organización</a> › Nesting nativo
+      </nav>
+
+      <p><span class="insignia">Baseline: desde 2023</span></p>
+
+      <h1>Nesting nativo</h1>
+      <p class="resumen">Escribe las reglas de un componente una dentro de otra, sin repetir el selector. Lo que antes pedía Sass, hoy lo hace el navegador.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>Todas las reglas de la tarjeta viven dentro de <code>.tarjeta</code>. Pasa el cursor por encima para ver <code>&amp;:hover</code>, y fíjate en que la segunda tarjeta tiene un borde extra por <code>&amp;.destacada</code>. Prueba a añadir otra regla anidada.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">.tarjeta {
+  padding: 1rem;
+  background: #eef;
+  border-radius: 0.25rem;
+  margin-block-end: 0.75rem;
+
+  & h3 {
+    margin: 0 0 0.5rem;
+    color: teal;
+  }
+
+  & p {
+    margin: 0;
+  }
+
+  &:hover {
+    background: lightseagreen;
+    color: white;
+  }
+
+  &:hover h3 {
+    color: white;
+  }
+
+  &.destacada {
+    border: 2px solid teal;
+  }
+
+  @media (width >= 20rem) {
+    padding: 1.5rem;
+  }
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Antes y ahora</h2>
+        <p>Sin nesting, repites el selector del componente en cada regla:</p>
+        <pre style="overflow-x: auto"><code>.tarjeta { padding: 1rem; }
+.tarjeta h3 { color: teal; }
+.tarjeta:hover { background: #eef; }</code></pre>
+        <p>Con nesting, lo escribes una vez y agrupas todo lo relacionado:</p>
+        <pre style="overflow-x: auto"><code>.tarjeta {
+  padding: 1rem;
+
+  & h3 { color: teal; }
+  &:hover { background: #eef; }
+}</code></pre>
+      </section>
+
+      <section class="pila">
+        <h2>El selector <code>&amp;</code></h2>
+        <p><code>&amp;</code> representa al selector de la regla padre. Con él puedes:</p>
+        <ul>
+          <li>Anidar descendientes: <code>&amp; h3</code>, que equivale a <code>.tarjeta h3</code>.</li>
+          <li>Añadir pseudoclases: <code>&amp;:hover</code> o <code>&amp;:focus-visible</code>.</li>
+          <li>Unir una clase al mismo elemento: <code>&amp;.destacada</code> es <code>.tarjeta.destacada</code>.</li>
+          <li>Cambiar el contexto: <code>.oscuro &amp;</code> es "una <code>.tarjeta</code> dentro de <code>.oscuro</code>".</li>
+        </ul>
+        <p>Los navegadores actuales aceptan anidar un selector de elemento o de clase sin el <code>&amp;</code>, pero usarlo siempre hace el código más claro y evita ambigüedades.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Anidar media queries y capas</h2>
+        <p>También puedes anidar <code>@media</code>, <code>@container</code>, <code>@supports</code> y <code>@layer</code> dentro de una regla. Así el estilo base y sus variaciones por tamaño quedan juntos, como en la demo y en el tema de <a href="media-queries.html">media queries</a>. Este mismo sitio lo hace en <code>styles.css</code>.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>El nesting nativo no permite construir nombres con sufijos, como <code>&amp;__titulo</code> para generar <code>.tarjeta__titulo</code> al estilo Sass y BEM. Escribe el selector completo. Además, anidar muchos niveles genera selectores largos y de alta <a href="cascada.html">especificidad</a>: <code>&amp;</code> se comporta como <code>:is()</code>, y toma la especificidad del selector padre. Procura no pasar de dos o tres niveles.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usarlo</h2>
+        <p>Úsalo para agrupar las reglas de un componente: sus elementos internos, estados y variaciones. Si antes usabas Sass solo para anidar, ya no lo necesitas para eso, como comentamos en <a href="donde-ir-despues.html">dónde ir después</a>.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="variables-css.html">← Variables CSS</a>
+        <a class="boton" href="cascade-layers.html">Cascade layers →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Nesting">Para profundizar: Nesting en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Maqueta · <a href="../index.html">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font:1.1rem system-ui}';
+    const pintar = () => {
+      marco.srcdoc = `<meta name="viewport" content="width=device-width, initial-scale=1"><style>${base}${css.value}</style>
+        <div class="tarjeta"><h3>Tarjeta normal</h3><p>Pasa el cursor por encima.</p></div>
+        <div class="tarjeta destacada"><h3>Tarjeta destacada</h3><p>Lleva una clase extra.</p></div>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>

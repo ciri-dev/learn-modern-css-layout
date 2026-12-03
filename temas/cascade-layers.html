@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cascade layers · Maqueta</title>
+  <meta name="description" content="Cascade layers en CSS (@layer): controla el orden de prioridad de tus estilos sin pelear con la especificidad ni usar !important.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="pagina">
+      <a class="marca" href="../index.html">Maqueta</a>
+      <span class="insignia">CSS moderno paso a paso</span>
+    </div>
+  </header>
+
+  <main class="principal">
+    <article class="lectura pila">
+
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="../index.html">Inicio</a> › <a href="../index.html#toc">Organización</a> › Cascade layers
+      </nav>
+
+      <p><span class="insignia">Baseline: ampliamente disponible</span></p>
+
+      <h1>Cascade layers</h1>
+      <p class="resumen">Agrupa tus estilos en capas y decide tú qué capa tiene prioridad, sin importar qué tan específico sea cada selector.</p>
+
+      <section class="pila" aria-labelledby="demo-titulo">
+        <h2 id="demo-titulo">Pruébalo</h2>
+        <p>El selector <code>#aviso</code> es mucho más específico que <code>p</code>, pero está en una capa anterior, así que pierde: el color es verde. La negrita se mantiene porque ahí no hay conflicto. Invierte el orden a <code>@layer componentes, base;</code> y el rojo gana.</p>
+
+        <div class="demo">
+          <textarea id="css" spellcheck="false" aria-label="CSS editable">@layer base, componentes;
+
+@layer base {
+  #aviso {
+    color: crimson;
+    font-weight: bold;
+  }
+}
+
+@layer componentes {
+  p {
+    color: seagreen;
+  }
+}</textarea>
+          <iframe id="resultado" title="Resultado de la demo"></iframe>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>El problema</h2>
+        <p>Cuando un proyecto crece, los estilos empiezan a pisarse. La solución habitual es subir la <a href="cascada.html">especificidad</a> con selectores más largos o recurrir a <code>!important</code>, y eso lo complica todo todavía más. Las capas añaden un criterio nuevo y previo a la especificidad: el orden de las capas.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Cómo funcionan</h2>
+        <p>Defines las capas y su orden al principio del CSS. La última de la lista tiene más prioridad:</p>
+        <pre style="overflow-x: auto"><code>@layer reset, base, componentes, utilidades;
+
+@layer componentes {
+  .boton { background: teal; }
+}</code></pre>
+        <p>Una regla en <code>utilidades</code> le gana a una en <code>componentes</code>, aunque la segunda tenga un selector más específico. Dentro de una misma capa, la especificidad y el orden de aparición siguen funcionando igual que siempre.</p>
+        <p>Este sitio lo usa en la primera línea de <code>styles.css</code>, con las capas <code>reset</code>, <code>tokens</code>, <code>base</code>, <code>layout</code> y <code>components</code>.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Reglas que conviene saber</h2>
+        <ul>
+          <li><strong>Los estilos sin capa ganan a los de capas.</strong> Una regla escrita fuera de cualquier <code>@layer</code> tiene prioridad sobre todas las capas, como la tercera cosa que puedes probar en la demo.</li>
+          <li><strong><code>!important</code> invierte el orden.</strong> Con él, la capa <em>primera</em> es la que gana, para que un reset pueda proteger reglas esenciales.</li>
+          <li><strong>Las capas pueden anidarse y tener nombre compuesto,</strong> como <code>@layer componentes.botones</code>, y también existen las capas anónimas.</li>
+        </ul>
+      </section>
+
+      <section class="pila">
+        <h2>Importar CSS de terceros</h2>
+        <p>Puedes meter una librería en una capa de baja prioridad y que tu propio CSS siempre le gane, sin trucos de especificidad:</p>
+        <pre style="overflow-x: auto"><code>@import url("libreria.css") layer(libreria);</code></pre>
+        <p>Muchos frameworks modernos, como Tailwind, se apoyan en capas para ordenar sus estilos.</p>
+      </section>
+
+      <section class="pila">
+        <h2>Ojo con esto</h2>
+        <div class="aviso">
+          <p>Declara siempre el orden de las capas al principio, antes de cualquier regla: el orden lo fija la primera vez que aparece cada nombre. Y no mezcles CSS sin capa con CSS en capas sin pensarlo, porque lo que está fuera de las capas siempre gana, incluso cuando creías haber puesto algo en una capa superior.</p>
+        </div>
+      </section>
+
+      <section class="pila">
+        <h2>Cuándo usarlas</h2>
+        <p>Son útiles en proyectos medianos o grandes, con un reset, estilos base, componentes y utilidades, y siempre que integres CSS de terceros. En una página pequeña con pocas reglas no aportan mucho, pero tampoco molestan.</p>
+      </section>
+
+      <nav class="navegacion" aria-label="Navegación entre temas">
+        <a class="boton" href="nesting.html">← Nesting nativo</a>
+        <a class="boton" href="metodologias.html">BEM, utilidades y módulos →</a>
+      </nav>
+
+      <p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer">Para profundizar: @layer en MDN</a></p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="pagina"><p>Maqueta · <a href="../index.html">Volver a la tabla de contenido</a></p></div>
+  </footer>
+
+  <script>
+    const css = document.getElementById('css');
+    const marco = document.getElementById('resultado');
+    const base = 'body{margin:1rem;font:1.1rem system-ui}';
+    const pintar = () => {
+      marco.srcdoc = `<meta name="viewport" content="width=device-width, initial-scale=1"><style>${base}${css.value}</style>
+        <p id="aviso">Párrafo con #aviso (rojo y negrita en la capa base)</p>
+        <p>Párrafo normal (solo la capa componentes)</p>`;
+    };
+    css.addEventListener('input', pintar);
+    pintar();
+  </script>
+</body>
+</html>
